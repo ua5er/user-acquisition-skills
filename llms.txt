@@ -4,6 +4,11 @@
 
 Install: `npx skills add ua5er/user-acquisition-skills`
 
+## Free BI board
+
+- [Product](product.html): free BI system for web funnels, cohort ROAS, payback day and an LTV forecast. Version 1.0.0.
+- [Comparisons](compare/index.html): Metabase, Superset, Freeboard, Power BI templates, Looker and Tableau. What you keep, and what you get here.
+
 ## Live tools (free, in the browser)
 
 - [Free ad creative checker](https://www.roimobi.com/tools/ad-checker?utm_source=github&utm_medium=llms&utm_campaign=user-acquisition-skills): paste ad copy, get a score from 0 to 100 and the fixes, most important first
