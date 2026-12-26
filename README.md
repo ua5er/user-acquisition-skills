@@ -1,13 +1,27 @@
 # User acquisition skills by Vlad Yasinski: agent skills for app and subscription growth
 
-User Acquisition Skills is a set of twenty-six open agent skills for paid user acquisition, paywalls, onboarding funnels, unit economics, attribution, typed AI decision gates and competitor creative research in app and subscription businesses. They are written by [Vlad Yasinski](https://www.roimobi.com), an AI growth consultant in Warsaw with 10+ years of paid acquisition experience, and work in Claude Code, Codex, Cursor and other agents that read SKILL.md files.
+User Acquisition Skills is a set of twenty-six open agent skills for paid user acquisition, ad automation rules, paywalls, onboarding funnels, unit economics, attribution, typed AI decision gates and competitor creative research in app and subscription businesses. They are written by [Vlad Yasinski](https://www.roimobi.com), an AI growth consultant in Warsaw with 10+ years of paid acquisition experience, and work in Claude Code, Codex, Cursor and other agents that read SKILL.md files.
+
+## New: 1,000 ad automation rules
+
+[`ad-automation-rules`](skills/ad-automation-rules/SKILL.md) reads your daily numbers and proposes what to pause, cut, raise, refresh or check, with the rule id and the evidence. It works with Meta, TikTok, Google and Apple ads data and never writes to an ad account.
+
+[![Search over the ad automation rules on roimobi.com: words, job and action filters, with one rule open to show its condition](assets/previews/ad-automation-rules-search.jpg)](https://www.roimobi.com/open-source/ad-automation-rules?utm_source=github&utm_medium=readme&utm_campaign=user-acquisition-skills)
+
+**[Search all the rules on roimobi.com](https://www.roimobi.com/open-source/ad-automation-rules?utm_source=github&utm_medium=readme&utm_campaign=user-acquisition-skills)** or open the [spreadsheet](skills/ad-automation-rules/references/catalog.csv). To run them on your numbers, add the skill and its MCP server:
+
+```bash
+npx skills add ua5er/user-acquisition-skills --skill ad-automation-rules -a claude-code -g -y
+claude mcp add --scope user ad-automation-rules -- python3 ~/.claude/skills/ad-automation-rules/scripts/adrules.py mcp
+```
+
+One Python file, no packages to install. Of the 1,000 rules, 867 are distinct and 133 are marked variants. Start with the 42 rules of the starter pack and tune the thresholds on your own history.
 
 ## Try it free in the browser
 
 The skills are the method. The same methods also run as free tools on my site, with no install and no signup:
 
 - [Free ad creative checker](https://www.roimobi.com/tools/ad-checker?utm_source=github&utm_medium=readme&utm_campaign=user-acquisition-skills): paste your ad copy, get a score from 0 to 100 and the fixes, most important first. Built on the typed checks in `jev-marketing-gates`.
-- [1,000 ad automation rules](https://www.roimobi.com/open-source/ad-automation-rules?utm_source=github&utm_medium=readme&utm_campaign=user-acquisition-skills): search the whole rule library by job, level or words, no signup. The same rules run on your numbers with `ad-automation-rules`.
 - [Free synthetic audience ad test](https://www.roimobi.com/tools/synthetic-audience-ad-test?utm_source=github&utm_medium=readme&utm_campaign=user-acquisition-skills): show one ad or two to 1,000 virtual people and read the funnel per 1,000 virtual impressions, the objections and the verdict. Built on `synthetic-audience-panel`.
 
 ## Install
@@ -28,49 +42,62 @@ npx skills add ua5er/user-acquisition-skills --skill paywall-audit -a claude-cod
 npx skills add ua5er/user-acquisition-skills --all
 ```
 
-Then ask your agent in plain words, for example: "Audit this paywall", "Write kill and scale rules for our Meta campaigns", or "Check why Meta and Stripe disagree on purchases".
+Then ask your agent in plain words, for example: "Which ad sets should I pause today?", "Audit this paywall", "Write kill and scale rules for our Meta campaigns", or "Check why Meta and Stripe disagree on purchases".
 
 ## Skills
 
+Twenty-six skills in five groups. Each one ends in a decision, a plan or a finished file.
+
+### Decide what to do in the ad account
+
 | Skill | What it does |
 |---|---|
-| [`ua-kill-scale-rules`](skills/ua-kill-scale-rules/SKILL.md) | Writes kill, scale and budget pacing rules for Meta and TikTok from your CAC target, then applies them to a campaign export. |
 | [`ad-automation-rules`](skills/ad-automation-rules/SKILL.md) | 1,000 ad automation rules with an evaluator, a CLI and an MCP server. Reads daily numbers from Meta, TikTok, Google or Apple ads and proposes what to pause, cut, raise, refresh or check, with the rule id and the evidence. Never writes to an ad account. |
-| [`paywall-audit`](skills/paywall-audit/SKILL.md) | Audits a subscription paywall or checkout: message match, proof, price display, disclosure, CTA, with a ranked change list and test queue. Adapted in part from two MIT skills (see Credits). |
-| [`onboarding-web2app-funnel`](skills/onboarding-web2app-funnel/SKILL.md) | Produces distinct onboarding or web-to-app concepts with hypotheses, measurement plan and test order. |
-| [`unit-economics-check`](skills/unit-economics-check/SKILL.md) | Checks CAC, cohort LTV and payback from your own data and sets a safe CAC ceiling. |
-| [`attribution-sanity-check`](skills/attribution-sanity-check/SKILL.md) | Reconciles ad platform, MMP, SKAN and backend payments and lists the fixes that matter. |
-| [`creative-testing-research`](skills/creative-testing-research/SKILL.md) | Plans a creative testing cycle and researches competitors from public ad libraries only. |
+| [`ua-kill-scale-rules`](skills/ua-kill-scale-rules/SKILL.md) | Writes kill, scale and budget pacing rules for Meta and TikTok from your CAC target, then applies them to a campaign export. |
+| [`spend-anomaly-alerts`](skills/spend-anomaly-alerts/SKILL.md) | Designs a daily ad account monitor: pacing, CPA, CPM and CTR spikes, zero-conversion spend and tracking drops, with history-based thresholds and a human approval queue. |
 | [`weekly-ua-report`](skills/weekly-ua-report/SKILL.md) | Builds a one-page weekly acquisition report that ends in decisions. |
-| [`ai-marketing-system-audit`](skills/ai-marketing-system-audit/SKILL.md) | Maps a marketing system as a loop (acquire, convert, measure, automate, intelligence, decide) and ranks the gaps. |
-| [`meta-ads-learning-audit`](skills/meta-ads-learning-audit/SKILL.md) | Audits a Meta ad account stuck in "Learning limited": event volume against the budget learning needs, split signal, CPM of small test ad sets, funnel and CAPI, and a post-mortem table of past campaigns. Works from exports and screenshots, no API token. |
-| [`meta-ads-launch-planner`](skills/meta-ads-launch-planner/SKILL.md) | Plans a Meta sales launch that exits learning: budget from target CPA x 50 events a week (with `budget.py`), one broad ad set on CBO, day-by-day decision rules, automated stop and restart rules, scaling schedule, relaunch playbook and a plan document for management. |
-| [`meta-creative-testing`](skills/meta-creative-testing/SKILL.md) | Designs creative testing for Meta after Andromeda: which past ads to relaunch and why, three test structures with the cost of an answer, winner, kill and fatigue criteria, a weekly creative flow and a brief template for designers and UGC creators. |
-| [`jev-marketing-gates`](skills/jev-marketing-gates/SKILL.md) | Turns one marketing judgment into a typed decision gate with Jev (TypeSafe AI): an LLM or analyst proposes, Jev judges, code decides, a person approves spend and publishing. Four job templates (ad copy judge, comment and DM triage, policy pre-check, creative tagging), a batch runner, a calibration report and offline tests, standard library only. Request shapes follow the vendor docs as of 2026-11-15 and were checked against the live API that day. |
-| [`competitor-creative-parser`](skills/competitor-creative-parser/SKILL.md) | Claude + Jev, step 1. Turns competitor ads from public ad libraries or your own files into a tagged dataset and a market snapshot, in a static and a video track: shares per hook, angle, format, offer and CTA, crowded angles, gaps, pacing facts, with small-sample guards and a review queue. Claude drafts a market taxonomy for the category before tagging, and a confirm pass keeps confident choices out of review. |
-| [`market-to-creative-brief`](skills/market-to-creative-brief/SKILL.md) | Claude + Jev, step 2. Turns the snapshot and your constraints into production decisions, a static brief for designers and a motion brief for the video team. Code re-checks every cited number, ad id, gap, beat timing and the test budget before the pack renders. |
-| [`creative-preflight-panel`](skills/creative-preflight-panel/SKILL.md) | Claude + Jev, step 3. Shows every concept (and every video hook) to 12 to 30 simulated buyer profiles, builds a concept by profile heatmap and gives go, rework or drop with reasons; after launch it checks the panel against your real results. A cheap filter and a signal, not proof of performance. |
-| [`synthetic-audience-panel`](skills/synthetic-audience-panel/SKILL.md) | Claude + Jev. Shows one ad or two to about 1,000 virtual people in a few requests: every combination of seven situations and attitudes, with a control group. Returns a funnel per 1,000 virtual impressions, the main objections, readings by kind of person and a verdict for two ads on the same panel. Also reads onboarding screens step by step. Panel answers and a cheap filter, not a forecast of CTR. |
 | [`ua-budget-planner`](skills/ua-budget-planner/SKILL.md) | Builds a monthly or quarterly UA budget and channel mix from target CAC, payback window and cash limits, with a test reserve, a payer and payback forecast and a scenario table. |
+
+### Run a channel
+
+| Skill | What it does |
+|---|---|
+| [`meta-ads-launch-planner`](skills/meta-ads-launch-planner/SKILL.md) | Plans a Meta sales launch that exits learning: budget from target CPA x 50 events a week (with `budget.py`), one broad ad set on CBO, day-by-day decision rules, automated stop and restart rules, scaling schedule, relaunch playbook and a plan document for management. |
+| [`meta-ads-learning-audit`](skills/meta-ads-learning-audit/SKILL.md) | Audits a Meta ad account stuck in "Learning limited": event volume against the budget learning needs, split signal, CPM of small test ad sets, funnel and CAPI, and a post-mortem table of past campaigns. Works from exports and screenshots, no API token. |
 | [`apple-search-ads-playbook`](skills/apple-search-ads-playbook/SKILL.md) | Builds an Apple Search Ads account for subscription apps: brand, category, competitor and discovery campaigns, match types and negatives, bids from cost per payer, custom product pages, AdServices attribution and a weekly loop. |
 | [`google-app-campaigns-playbook`](skills/google-app-campaigns-playbook/SKILL.md) | Plans Google App campaigns: install, in-app action or tROAS bidding by event volume, event import from Firebase or an MMP, asset groups and ratings, budget steps, learning period and iOS versus Android. |
 | [`tiktok-app-campaigns-playbook`](skills/tiktok-app-campaigns-playbook/SKILL.md) | Sets up TikTok app and web campaigns: optimisation event, Smart+ versus manual, Events API and MMP check, creative cadence, Spark Ads, cost cap versus lowest cost, scaling and fatigue signals. |
 | [`aso-store-listing`](skills/aso-store-listing/SKILL.md) | Plans App Store and Google Play listing work: keyword research and field allocation, screenshot and video order, custom product pages and experiments, ratings prompts, localisation priority and page view to install measurement. |
+
+### Make and test creatives
+
+| Skill | What it does |
+|---|---|
+| [`meta-creative-testing`](skills/meta-creative-testing/SKILL.md) | Designs creative testing for Meta after Andromeda: which past ads to relaunch and why, three test structures with the cost of an answer, winner, kill and fatigue criteria, a weekly creative flow and a brief template for designers and UGC creators. |
+| [`creative-testing-research`](skills/creative-testing-research/SKILL.md) | Plans a creative testing cycle and researches competitors from public ad libraries only. |
 | [`ad-copy-production`](skills/ad-copy-production/SKILL.md) | A pipeline for ad text at volume: angles, hook bank, per-platform copy with limits, cheap-model drafts with strong-model editing, claim and policy checks, naming, test plan and cost line. |
-| [`payment-capi-tracking`](skills/payment-capi-tracking/SKILL.md) | Designs server-side purchase events from Stripe, RevenueCat or Adapty to Meta Conversions API and TikTok Events API: click ids, dedup, value, refunds, web2app, QA plan. |
-| [`spend-anomaly-alerts`](skills/spend-anomaly-alerts/SKILL.md) | Designs a daily ad account monitor: pacing, CPA, CPM and CTR spikes, zero-conversion spend and tracking drops, with history-based thresholds and a human approval queue. |
+| [`competitor-creative-parser`](skills/competitor-creative-parser/SKILL.md) | Claude + Jev, step 1. Turns competitor ads from public ad libraries or your own files into a tagged dataset and a market snapshot, in a static and a video track: shares per hook, angle, format, offer and CTA, crowded angles, gaps, pacing facts, with small-sample guards and a review queue. Claude drafts a market taxonomy for the category before tagging, and a confirm pass keeps confident choices out of review. |
+| [`market-to-creative-brief`](skills/market-to-creative-brief/SKILL.md) | Claude + Jev, step 2. Turns the snapshot and your constraints into production decisions, a static brief for designers and a motion brief for the video team. Code re-checks every cited number, ad id, gap, beat timing and the test budget before the pack renders. |
+| [`creative-preflight-panel`](skills/creative-preflight-panel/SKILL.md) | Claude + Jev, step 3. Shows every concept (and every video hook) to 12 to 30 simulated buyer profiles, builds a concept by profile heatmap and gives go, rework or drop with reasons; after launch it checks the panel against your real results. A cheap filter and a signal, not proof of performance. |
+| [`synthetic-audience-panel`](skills/synthetic-audience-panel/SKILL.md) | Claude + Jev. Shows one ad or two to about 1,000 virtual people in a few requests: every combination of seven situations and attitudes, with a control group. Returns a funnel per 1,000 virtual impressions, the main objections, readings by kind of person and a verdict for two ads on the same panel. Also reads onboarding screens step by step. Panel answers and a cheap filter, not a forecast of CTR. |
 | [`competitor-watch-weekly`](skills/competitor-watch-weekly/SKILL.md) | Weekly watch of competitor ads in public libraries and store pages: snapshots, week-over-week diff and a brief with new angles, survivors, price and paywall changes. |
+| [`jev-marketing-gates`](skills/jev-marketing-gates/SKILL.md) | Turns one marketing judgment into a typed decision gate with Jev (TypeSafe AI): an LLM or analyst proposes, Jev judges, code decides, a person approves spend and publishing. Four job templates (ad copy judge, comment and DM triage, policy pre-check, creative tagging), a batch runner, a calibration report and offline tests, standard library only. Request shapes follow the vendor docs as of 2026-11-15 and were checked against the live API that day. |
 
-## Ad automation rules as an MCP server
+### Fix the funnel
 
-`ad-automation-rules` is a rule library plus one Python file with no packages to install. The file is a CLI, a Python module and an MCP server.
+| Skill | What it does |
+|---|---|
+| [`paywall-audit`](skills/paywall-audit/SKILL.md) | Audits a subscription paywall or checkout: message match, proof, price display, disclosure, CTA, with a ranked change list and test queue. Adapted in part from two MIT skills (see Credits). |
+| [`onboarding-web2app-funnel`](skills/onboarding-web2app-funnel/SKILL.md) | Produces distinct onboarding or web-to-app concepts with hypotheses, measurement plan and test order. |
 
-```bash
-npx skills add ua5er/user-acquisition-skills --skill ad-automation-rules -a claude-code -g -y
-claude mcp add --scope user ad-automation-rules -- python3 ~/.claude/skills/ad-automation-rules/scripts/adrules.py mcp
-```
+### Trust the numbers
 
-Of the 1,000 rules, 867 are distinct and 133 are marked variants. 42 form a starter pack. Thresholds are starting points to tune on your own history. [Browse all the rules on roimobi.com](https://www.roimobi.com/open-source/ad-automation-rules?utm_source=github&utm_medium=readme&utm_campaign=user-acquisition-skills) or open [`catalog.csv`](skills/ad-automation-rules/references/catalog.csv).
+| Skill | What it does |
+|---|---|
+| [`unit-economics-check`](skills/unit-economics-check/SKILL.md) | Checks CAC, cohort LTV and payback from your own data and sets a safe CAC ceiling. |
+| [`attribution-sanity-check`](skills/attribution-sanity-check/SKILL.md) | Reconciles ad platform, MMP, SKAN and backend payments and lists the fixes that matter. |
+| [`payment-capi-tracking`](skills/payment-capi-tracking/SKILL.md) | Designs server-side purchase events from Stripe, RevenueCat or Adapty to Meta Conversions API and TikTok Events API: click ids, dedup, value, refunds, web2app, QA plan. |
+| [`ai-marketing-system-audit`](skills/ai-marketing-system-audit/SKILL.md) | Maps a marketing system as a loop (acquire, convert, measure, automate, intelligence, decide) and ranks the gaps. |
 
 ## Claude + Jev: from competitor ads to tested concepts
 
