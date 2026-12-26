@@ -1,6 +1,6 @@
 # User acquisition skills by Vlad Yasinski
 
-> Twenty-seven open agent skills (SKILL.md) for paid user acquisition, paywalls, onboarding funnels, unit economics, attribution, marketing system audits, typed AI decision gates and a Claude + Jev competitor creative system, budget planning, server-side tracking, anomaly alerts and ad production pipelines in app and subscription businesses. Written by Vlad Yasinski, AI growth consultant in Warsaw, Poland, 10+ years in paid acquisition. MIT licence.
+> Twenty-six open agent skills (SKILL.md) for paid user acquisition, paywalls, onboarding funnels, unit economics, attribution, marketing system audits, typed AI decision gates and a Claude + Jev competitor creative system, budget planning, server-side tracking, anomaly alerts and ad production pipelines in app and subscription businesses. Written by Vlad Yasinski, AI growth consultant in Warsaw, Poland, 10+ years in paid acquisition. MIT licence.
 
 Install: `npx skills add ua5er/user-acquisition-skills`
 
@@ -12,11 +12,13 @@ Install: `npx skills add ua5er/user-acquisition-skills`
 ## Live tools (free, in the browser)
 
 - [Free ad creative checker](https://www.roimobi.com/tools/ad-checker?utm_source=github&utm_medium=llms&utm_campaign=user-acquisition-skills): paste ad copy, get a score from 0 to 100 and the fixes, most important first
+- [1,000 ad automation rules](https://www.roimobi.com/open-source/ad-automation-rules?utm_source=github&utm_medium=llms&utm_campaign=user-acquisition-skills): searchable rule library for Meta, TikTok, Google and Apple ads
 - [Free synthetic audience ad test](https://www.roimobi.com/tools/synthetic-audience-ad-test?utm_source=github&utm_medium=llms&utm_campaign=user-acquisition-skills): one ad or two shown to 1,000 virtual people; funnel per 1,000 virtual impressions, objections, verdict
 
 ## Skills
 
 - [ua-kill-scale-rules](skills/ua-kill-scale-rules/SKILL.md): kill, scale and pacing rules for Meta and TikTok
+- [ad-automation-rules](https://github.com/ua5er/user-acquisition-skills/tree/main/skills/ad-automation-rules): 1,000 ad automation rules with an evaluator, a CLI and an MCP server. Reads daily numbers from Meta, TikTok, Google or Apple ads and proposes what to pause, cut, raise, refresh or check, with the rule id and the evidence. Never writes to an ad account.
 - [paywall-audit](skills/paywall-audit/SKILL.md): paywall and checkout audit with a test queue
 - [onboarding-web2app-funnel](skills/onboarding-web2app-funnel/SKILL.md): onboarding and web-to-app concepts
 - [unit-economics-check](skills/unit-economics-check/SKILL.md): CAC, cohort LTV, payback, safe CAC ceiling

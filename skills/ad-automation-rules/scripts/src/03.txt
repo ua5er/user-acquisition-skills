@@ -1,0 +1,151 @@
+## SCALE | Raise budget
+*CS|7-day cost is surely below target and 3-day budget utilization is over 85%|sure_good(7, 1) and util(3) >= {USE:0.85}|UP 20|Upper cost bound, not average, must be at target
++CS|Ladder mode is on with good 7-day cost and 3-day budget utilization 85% or higher|ladder_mode and sure_good(7, 1) and util(3) >= {USE:0.85}|UP 20 to the next step|
++CS|Raise score is 0.6 or higher with budget left and good 7-day cost|raise_score >= {MIN:0.6} and raise_budget_left > 0 and sure_good(7, 1)|UP 20|
++C|CBO campaign has good 7-day cost and 3-day utilization 85% or higher with no paused ad sets today|is_cbo and sure_good(7, 1) and util(3) >= {USE:0.85} and children_paused_today == 0|UP 20|
++CS|7-day cost is 30% below target with 50 or more 7-day results and 3-day utilization 90% or higher|sure_good(7, {K:0.7}) and results(7) >= {MIN_N:50} and util(3) >= {USE:0.9}|UP 30 if MAX_UP_PCT allows|
++CS|14-day CPA is at or below target with 50+ results and 3-day CPA is within 110% of target|cpa(14) <= TCPA and results(14) >= {MIN_N:50} and cpa(3) <= {K:1.1} * TCPA and util(3) >= {USE:0.85}|UP 10|
+*CS|14-day matured ROAS is at least 110% of target with 20+ results and 3-day CPA within break-even|roas(14,MATURE) >= {K:1.1} * TROAS and results(14,MATURE) >= {MIN_N:20} and cpa(3) <= BE_CPA and util(3) >= {USE:0.85}|UP 20|
+S|Ad set is up to 4 days old and yesterday CPA is at least 30% below break-even with 5+ results|age() <= {DAYS:4} and results(1) >= {MIN_N:5} and cpa(1) <= {K:0.7} * BE_CPA and util(1) >= {USE:0.9}|UP 20|
++S|Ad set is up to 7 days old, raised at least twice, and 3-day cost is surely 20% below target|age() <= {DAYS:7} and budget_raises_total >= 2 and sure_good(3, {K:0.8}) and util(3) >= {USE:0.9}|UP 20|
+S|Ad set is 5 to 13 days old with lifetime CPA at least 15% below break-even and 10+ results|age() > 4 and age() < {DAYS:14} and cpa(lived()) <= {K:0.85} * BE_CPA and results(lived()) >= {MIN_N:10} and util(3) >= {USE:0.85} and bridge_raises < {MAX:2}|UP 15|
+*CS|Do not raise on 1-day CPA at target if 7-day results are under 7|cpa(1) <= TCPA and results(7) < {MIN_N:7}|BLOCK raise|
+CS|CPA is at or below target 3 days in a row with 9+ results and budget nearly used up|streak("cpa","<=",TCPA) >= {DAYS:3} and results(3) >= {MIN_N:9} and util(3) >= {USE:0.85}|UP 15|
+*CS|Do not raise if 14-day matured ROAS is under 80% of target after 10 target costs of spend|roas(14,MATURE) < {K:0.8} * TROAS and spend(14,MATURE) >= {MIN_K:10} * TCPA|BLOCK raise|General block for all raise rules
+CS|Do not raise if revenue read failed|revenue_read_ok == False|BLOCK raise|
+CS|Marginal ROAS is at target with high utilization and 20+ results in 14 days|marginal_roas >= TROAS and util(3) >= {USE:0.85} and results(14) >= {MIN_N:20}|UP 20|
++CS|Do not raise if 14-day matured ROAS is at target but marginal ROAS is under 90% of target|roas(14,MATURE) >= TROAS and marginal_roas < {K:0.9} * TROAS|BLOCK raise|
+CS|Spend elasticity is under 0.7: growth is still cheap to try, but in small steps|spend_elasticity < {E:0.7} and sure_good(14, 1) and util(3) >= {USE:0.85}|UP 10|
++CS|Spend elasticity is 0.95 or higher on 5+ samples and 14-day cost is surely within target|spend_elasticity >= {E:0.95} and elasticity_samples >= {MIN_N:5} and sure_good(14, 1) and util(3) >= {USE:0.85}|UP 20|
+CS|Do not raise if 7-day CPA is at target but 3-day utilization is under 70%|cpa(7) <= TCPA and util(3) < {USE:0.7}|BLOCK raise|
+CS|Do not raise if last budget raise was under 96 hours ago and 1-day utilization is low|hrs(last_budget_up_at) < {H:96} and util(1) < {USE:0.8}|BLOCK raise|
+CS|Do not raise if there are 3 raises in a row and under 3 days after closed raise|raises_in_row >= {N:3} and days_after_raise_closed < {DAYS:3}|BLOCK raise|
+S|Do not raise if ad set is over 14 days old, not proven, and 14-day matured ROAS is low|age() > {DAYS:14} and not proven and roas(14,MATURE) < TROAS|BLOCK raise|
+*CS|Do not raise if hour is 12 or later|hour >= {H:12}|BLOCK raise|Cuts and pauses run at any time
+CS|Proven ad set: 28-day matured ROAS is at least 20% over target with 100+ results|proven and roas(28,MATURE) >= {K:1.2} * TROAS and results(28,MATURE) >= {MIN_N:100} and cpa(7) <= BE_CPA and hrs(last_budget_up_at) > {H:168}|UP 15|
+S|Own break-even CPA is over 20% above average with 50+ closed results|own_be_cpa > {K:1.2} * BE_CPA and closed_results >= {MIN_N:50} and cpa(7) <= {T:0.9} * own_be_cpa and util(3) >= {USE:0.85}|UP 10|
+C|Do not raise if CBO campaign has paused ad sets today|is_cbo and children_paused_today > 0|BLOCK raise|
+S|CBO ad set gets under 10% of spend while its 14-day CPA is within 110% of target|is_cbo_child and share(7) < {SHARE:0.1} and cpa(14) <= {K:1.1} * TCPA and results(14) >= {MIN_N:3} and min_spend_tried == False|TASK set min spend for ad set for 4 days|One attempt per ad set
++S|Min spend was set over 96 hours ago and 4-day CPA is above break-even|min_spend_tried and hrs(min_spend_set_at) > {H:96} and cpa(4) > BE_CPA|TASK remove min spend and pause|
+G|14-day spend is under 15 target costs, CPA is within target and test reserve is left|spend(14) < {K:15} * TCPA and cpa(14) <= TCPA and results(14) >= {MIN_N:5} and test_reserve_left > 0|UP 20 from test reserve|
+S|Segment quota is empty but 7-day cost is 10% below target with plan envelope left|segment_quota_left <= 0 and sure_good(7, {K:0.9}) and plan_envelope_left > 0|UP 10 from plan remainder|
+CS|No changes for over 14 days with 14-day CPA within target and 10+ results|hrs(last_change_at) > {H:336} and cpa(14) <= TCPA and results(14) >= {MIN_N:10} and util(7) >= {USE:0.7}|UP 10|
++CS|No changes for over 14 days with 14-day CPA 0 to 15% over target and 10+ results|hrs(last_change_at) > {H:336} and cpa(14) > TCPA and cpa(14) <= {K:1.15} * TCPA and results(14) >= {MIN_N:10}|REFRESH 3|
+CS|Do not raise if raise score is under 0.35|raise_score < {MIN:0.35}|BLOCK raise|
+CS|Raise is blocked by a constraint|raise_blocked_by != ""|REPORT raise rejection reason|
+C|Purchase campaign: 7-day matured CPA is at least 20% below target, no budget change for 96 hours|optimization_event == "PURCHASE" and cpa(7,MATURE) <= {K:0.8} * TCPA and results(7,MATURE) >= {MIN_N:10} and hrs(last_budget_change_at) > {H:96}|UP 20|
+CS|Raise is due with experiment on and ID hash mod 10 is under 5|raise_due and raise_experiment_on and id_hash_mod_10 < 5|MARK arm_big big step|
++X|Big step marginal ROAS is below target with 30 or more raises measured|big_step_marginal_roas < TROAS and raises_measured >= {MIN_N:30}|CONFIG MAX_UP_PCT 10|
+X|Worst case profit is below zero|worst_case_profit < 0|TASK choose threshold with the best worst case|
+CS|Planned raise is over 20% and learning status is successful|planned_up_pct > {MAX:20} and learning_status == "SUCCESS"|ALERT yellow split into steps|20% is a market habit, not an official Meta number
+*S|Three raises in a row and marginal CPA 30% over average: copy to a new audience|util(7) >= {USE:0.9} and raises_in_row >= {N:3} and marginal_cpa > {K:1.3} * cpa(28) and cpa(14) <= {T:0.85} * TCPA and results(28) >= {MIN_N:50}|DUP to a new audience|
+C|Launch similar untested geo after 100 results|sure_good(28, 0.85) and results(28) >= {MIN_N:100} and untested_similar_geos > 0|LAUNCH test in a similar country|
+C|Create video version of winning image ad|winner_format == "image" and video_version_exists == False and sure_good(28, 0.9)|TASK make video from winner|
+CS|Weekend raise: 3-day cost is surely 20% below target and budget is used up|weekday >= 5 and sure_good(3, 0.8) and util(3) >= {USE:0.95}|UP 10|
+A|Ad account hits target ROAS but 7-day spend is under 80% of weekly plan|roas(14,MATURE) >= TROAS and spend(7) < {K:0.8} * 7 * daily_plan|TASK raise three best objects|
+CS|Block raise if 3 day increase exceeds loss limit|planned_budget_increase * 3 > loss_limit|BLOCK raise|
+CS|Block raise if daily raises exceed 20% of ad account spend|raises_today_pct > {MAX:0.2}|BLOCK raise|overall limit is more important than object limit
+CS|Block raise if balance is under 4 days of planned spend|balance_left < {DAYS:4} * planned_account_spend|BLOCK raise|
+
+## PACE | Spend caps and budget allocation
+*A|Block raise if today spend paces 25% faster than plan after 8 AM|spend_today > {K:1.25} * daily_plan * hour / 24 and hour >= {H:8}|BLOCK raise|
++A|Today spend exceeds daily cap|spend_today >= daily_cap|ALERT red lower budgets of worst objects until midnight|
+A|Month spend lags by over 15% while hitting target ROAS|month_spend / month_plan < {K:0.85} * day_of_month / days_in_month and roas(14,MATURE) >= TROAS|TASK allocate remainder to best objects|
++A|Do not catch up if month spend lags but misses target ROAS|month_spend / month_plan < {K:0.85} * day_of_month / days_in_month and roas(14,MATURE) < TROAS|ALERT yellow underspend is better than loss|
+A|Month cap will be breached in 5 days|month_cap - month_spend < {DAYS:5} * spend(3) / 3 and days_left > {DAYS:5}|ALERT red|
+A|Test spend share is below 10%|test_spend_share < {MIN:0.1}|TASK add tests|winners will run out without tests
++A|Block launch if test spend share exceeds 35% with poor ROAS|test_spend_share > {MAX:0.35} and roas(14,MATURE) < TROAS|BLOCK launch|
+C|One campaign holds over 60% of spend|share(7) > {MAX:0.6}|ALERT yellow prepare a second pillar|
+S|One ad set holds over 70% of campaign spend|share(7) > {MAX:0.7} and siblings() >= 2|ALERT yellow|
+G|One country holds over 80% of revenue|revenue_share > {MAX:0.8}|TASK test second country|
+C|Best campaign has marginal ROAS over 30% higher than the worst: shift budget to it|marginal_roas > {K:1.3} * worst_peer_marginal_roas and util(3) >= {USE:0.85} and roas(14,MATURE) >= TROAS and results(14,MATURE) >= {MIN_N:20}|SHIFT 10% of worst budget|compares return on the next dollar
++C|Do not shift budget if marginal ROAS difference is under 10%|abs(chg(marginal_roas, worst_peer_marginal_roas)) < {TOL:0.1}|MARK balanced|
+CS|Daily budget util is under 50% for 7 days on lowest cost|util(7) < {USE:0.5} and age() >= 7 and bid_strategy == "LOWEST_COST"|TASK broaden audience or cut budget|
+C|Budget split into too many ad sets with under 10 results each|active_children >= {N:5} and results(7) / active_children < {MIN:10}|TASK consolidate ad sets|
+C|Daily budget is under 2 target costs|daily_budget < {K:2} * TCPA|TASK raise to 5 target costs or consolidate|nothing can be measured on such a budget
+S|Budget will not yield 50 results per week during learning|daily_budget * 7 / TCPA < {N:50} and learning_status == "LEARNING"|ALERT yellow learning might not finish|around 50 events per week is the platform benchmark
+A|Block launch if failed test reserve is exhausted|test_loss_month > test_loss_budget|BLOCK launch|
+A|Unallocated daily budget exceeds 3 target costs|unallocated_budget > {K:3} * TCPA|SHIFT to best object with growth headroom|
+A|Sum of daily budgets is 1.5 times higher than daily plan|sum_daily_budgets > {K:1.5} * daily_plan|ALERT red if fully spent the plan will fail|
+C|Lifetime campaign budget expires in 2 days with good ROAS|budget_type == "LIFETIME" and until(end_date) <= {DAYS:2} and roas(7) >= TROAS|TASK extend|
++C|Lifetime budget paces 20% faster than schedule|budget_type == "LIFETIME" and lifetime_spent_share > {K:1.2} * lifetime_time_share|ALERT yellow|
+C|Promo campaign has no end date|is_promo and not end_date_set|TASK set date|
+A|Returning buyer spend share exceeds 40%|returning_spend_share > {MAX:0.4}|TASK limit impression share to existing customers|
+A|Retargeting consumes over 25% of budget|retargeting_share > {MAX:0.25}|TASK check incrementality by pausing|
+A|Daily spend exceeds 125% of daily budget|util(1) > {K:1.25}|ALERT yellow|platform smooths spend over the week
+CS|7-day spend exceeds 105% of budget|util(7) > {K:1.05}|TASK verify budget in settings and storage|
+A|Weekend ROAS is under 60% of weekday ROAS for 4 weeks|weekend_roas < {K:0.6} * weekday_roas and weekend_weeks >= {N:4}|TASK lower weekend plan|
+A|Portfolio marginal ROAS hits target ROAS with remaining month budget|marginal_roas_portfolio >= TROAS and month_budget_left > 0|REPORT where to allocate the next thousand|
+A|Next month plan is not ready by day 28|day_of_month >= {DAY:28} and not next_month_plan_ready|TASK|
+C|Block raise if segment quota and plan envelope are exhausted|segment_quota_left <= 0 and plan_envelope_left <= 0|BLOCK raise|
+A|Block raise if payback days exceed cash runway days|payback_days > cash_runway_days|BLOCK raise|growth burns cash in the account faster than it returns
+A|Block raise if payout lag spend exceeds available cash|payout_lag_days * spend(7) / 7 > cash_available|BLOCK raise|
+C|Paused campaign holds reserved budget for over 7 days|status == "PAUSED" and reserved_budget > 0 and hrs(paused_at) > {H:168}|TASK return money to overall plan|
+
+## GOAL | Targets, break-even cost and forecast
+*A|Target CPA is not set|target_cpa_set == False|BLOCK raise|Cannot call cost expensive without a target cost
+*A|Break-even CPA is not calculated when margin is known|be_cpa_set == False and margin_known|CALC BE_CPA = LTV × margin; if single purchase, then AOV × margin|
+A|Margin is unknown|margin_known == False|TASK get margin after fees, taxes and refunds|
+A|Target cost is based on gross revenue while store fee exists|target_basis == "gross" and store_fee_share > 0|TASK deduct fee, tax and refunds|
+G|Yesterday CPA is over 20% above target cost with at least 5 results|cpa(1) > {EXP:1.2} * TCPA and results(1) >= {MIN_N:5}|MARK expensive|
++G|Yesterday CPA is at least 20% below target cost with at least 5 results|cpa(1) <= {CHEAP:0.8} * TCPA and results(1) >= {MIN_N:5}|MARK cheap|
+G|Segment break-even CPA deviates by over 20% with at least 50 results|results(28) >= {MIN_N:50} and abs(chg(segment_be_cpa, BE_CPA)) > {TOL:0.2}|TASK set segment target cost|
+G|Segment has under 30 results while using own target cost|results(28) < {MIN_N:30} and segment_target_source == "own"|CALC blended target cost weighted by results count|
++G|Segment has under 5 results and target cost is not from model|results(28) < {MIN_N:5} and segment_target_source != "model"|MARK model_only|
+A|Day 7 target ROAS is not set while LTV curve is ready|target_roas_d7_set == False and ltv_curve_ready|CALC day 7 target = annual target ÷ curve multiplier|
+A|LTV curve is older than 60 days|hrs(ltv_curve_updated_at) > {H:1440}|TASK recalculate curve|
+A|Actual LTV deviates from predicted by over 15% with 200 users|abs(chg(ltv_actual, ltv_predicted)) > {TOL:0.15} and ltv_cohort_n >= {MIN_N:200}|TASK fix multiplier|
++A|Actual LTV is over 10% below predicted for 2 months|ltv_actual < {K:0.9} * ltv_predicted and ltv_miss_months >= 2|CONFIG lower target CPA by error margin|
+A|Payback period is longer than 180 days|payback_days > {DAYS:180}|ALERT yellow|
+C|Payback period is under 30 days with 85% utilization|payback_days < {DAYS:30} and util(3) >= {USE:0.85}|UP 15|
+A|LTV to CAC ratio is below 1 with at least 100 users|ltv / cac < 1 and cohort_n >= {MIN_N:100}|BLOCK raise|
++A|LTV to CAC ratio is above 4 with at least 100 users|ltv / cac > {K:4} and cohort_n >= {MIN_N:100}|TASK relax target cost and check growth|
+A|Price changed within 14 days and targets are outdated|hrs(price_changed_at) < {H:336} and hrs(targets_updated_at) > hrs(price_changed_at)|TASK|
+A|Discount share exceeds 15% and margin is not updated|discount_share > {MIN:0.15} and margin_updated == False|TASK recalculate BE_CPA|
+A|Refund rate increased by over 5 percentage points|refund_rate > refund_rate_prev + {PP:0.05}|TASK recalculate BE_CPA|
+A|Cost to serve increased by over 20%|cost_to_serve > {K:1.2} * cost_to_serve_prev|TASK recalculate BE_CPA|
+A|Target CPA and target ROAS conflict by over 25%|abs(TCPA * TROAS / aov(28) - 1) > {TOL:0.25}|ALERT yellow consolidate targets|
+G|Day 7 CPA forecast is over 10% above target cost with low error|cpa_forecast_7d > {K:1.1} * TCPA and forecast_error < {ERR:0.2}|BLOCK raise|
+G|Forecast error is higher than naive error|forecast_error > naive_error|SHADOW pause forecast|
+A|Forecast has no interval|forecast_has_interval == False|TASK show lower and upper bounds|
+C|Early signal correlation is below 0.5|early_signal_corr < {MIN:0.5}|TASK change early signal|
+C|Day 3 forecast error is under 15% with at least 30 results|d3_forecast_error < {ERR:0.15} and d3_forecast_n >= {MIN_N:30}|CONFIG judge cohorts by day 3|
+A|Segment CPA spread is greater than 2|segment_cpa_spread > {K:2}|TASK split target costs by segments|
+A|New customer share dropped by over 10% and has been declining for 3 months|new_customer_share < {K:0.9} * new_customer_share_prev and new_share_down_months >= 3|TASK set target cost for new customer instead of purchase|
+A|Incrementality factor is below 0.8 with test under 180 days|incrementality_factor < {MIN:0.8} and lift_test_age_days < {DAYS:180}|CONFIG TCPA multiply by incrementality factor|
++A|Lift test is older than 180 days|lift_test_age_days > {DAYS:180}|TASK repeat|
+A|Quarter target ROAS is over 20% above best historical quarter|quarter_target_roas > {K:1.2} * best_quarter_roas|ALERT yellow target is unreachable without changing offer|
+G|Break-even cost per trial is not set when paid share is known|be_cpt_set == False and trial_to_paid_known|CALC trial cost = BE_CPA × paid share|
+C|Trial to paid ratio is over 40% below ad account average with at least 50 trials|r("purchases","trials",14,7) < {K:0.6} * account_trial_to_paid and trials(14,7) >= {MIN_N:50}|TASK lower trial target cost for campaign|
+
+## VALUE | User value and signal to ads
+A|Value event share is below 98%|value_event_share < {MIN:0.98}|TASK pass value and currency|
+A|Value basis is gross|value_basis == "gross"|TASK pass value after fee and refunds|
+A|Value coefficient of variation is below 0.15 and pLTV is ready|value_cv < {MIN:0.15} and pltv_model_ready|TASK enable forecast passing|
+A|Predicted LTV AUC is below 0.65|pltv_auc < {MIN:0.65}|SHADOW do not pass forecast|
++A|Predicted LTV sum is over 20% above actual with at least 200 users|pltv_sum / actual_ltv_sum > {K:1.2} and pltv_n >= {MIN_N:200}|TASK calibrate|
+A|Predicted LTV model is older than 30 days|hrs(pltv_trained_at) > {H:720}|TASK retrain|
+A|Predicted LTV data leakage is found|pltv_leakage_found|BLOCK launch|Features must be strictly prior to forecast time
+A|Top buyer value share is over 10%|top_buyer_value_share > {MAX:0.1}|TASK cap the amount|
+A|Refunds are not sent back to ads|refunds(28) > 0 and refund_events_sent == 0|TASK deduct refunds from the signal|
+A|Renewals are sent as new purchases|renewals_as_purchase|ALERT red ads are learning on old customers|
+A|No new customer event and share is under 70%|new_customer_event == False and new_customer_share < {MAX:0.7}|TASK create a first purchase event|
+A|Quality events are under 50 per week|quality_event_week < {N:50}|TASK soften the condition to get 50 per week|
++A|Quality event share is over 60%|quality_event_share > {MAX:0.6}|TASK tighten it as the signal differentiates nothing|
+A|Quality event lift is under 1.5|quality_event_lift < {MIN:1.5}|TASK choose another behavior|
+A|Value event delay is over 24 hours|value_event_delay_h > {H:24}|TASK send earlier|
+A|Raw PII is sent|raw_pii_sent|BLOCK all|law and platform rules
+A|Events are sent without consent|events_without_consent > 0|ALERT red|
+A|Test events are in production|test_events_in_prod > 0|ALERT red clean up|
+A|Null external ID share is over 20%|external_id_null_share > {MAX:0.2}|TASK|
+A|Click ID share is under 60%|click_id_share < {MIN:0.6}|TASK save fbc and fbp on input|
+A|Optimization events count is over 2|optimization_events_count > {MAX:2}|TASK consolidate to one|
+S|Value CV is over 0.4 with at least 100 results and no value test|value_cv > {MIN:0.4} and results(28) >= {MIN_N:100} and value_test_done == False|DUP with value target|
++S|Value twin ROAS is over 15% higher with at least 50 results|value_twin_roas > {K:1.15} * roas(28,MATURE) and value_twin_results >= {MIN_N:50}|SHIFT to the copy|
+A|Geo value spread is over 2|geo_value_spread > {K:2}|TASK value multiplier by country|
+A|Platform value spread is over 1.5 and platform is not in model|platform_value_spread > {K:1.5} and platform_in_model == False|TASK add platform to features|
+A|Annual share is over 20% and annual value is not modeled|annual_share > {MIN:0.2} and annual_value_modeled == False|TASK|
+K|CPA is under 80% of target and LTV ratio is under 0.7 with 50 results|cpa(28) < {A:0.8} * TCPA and ltv_ratio < {K:0.7} and results(28) >= {MIN_N:50}|TASK exclude from launch or change the promise|
++K|CPA is over target and LTV ratio is over 1.4 with 50 results|cpa(28) > TCPA and ltv_ratio > {K:1.4} and results(28) >= {MIN_N:50}|MARK high_value raise the allowed cost|
+A|SKAN null share is over 30%|skan_null_share > {MAX:0.3}|TASK rebuild the value schema|
+A|Purchase median hours exceed SKAN window 1|purchase_median_h > skan_window1_h|TASK shift the key event earlier|

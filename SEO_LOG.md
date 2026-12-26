@@ -24,3 +24,4 @@ The 2026-12-02 roimobi.com snapshot (Google 28 days: 1,692 impressions, 14 click
 | Date | Query or page | What changed | Baseline impressions | Baseline clicks | Result after |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-05 | product.html, compare/*.html, and the marketing index at https://ua5er.github.io/user-acquisition-skills/ | Added the product page and the six comparison pages, and linked them from the existing marketing index. The skills page itself stays. Board, predictions, real-time and user flow links point at the BI board demo. | unknown (GitHub Pages property not accessible) | unknown | unknown |
+| 2026-12-26 | skills/ad-automation-rules, README, index.html, llms.txt | Added the ad automation rules skill (1,000 rules, evaluator, MCP server) and linked it both ways with https://www.roimobi.com/open-source/ad-automation-rules. Corrected the skill count to twenty-six. | unknown (GitHub Pages property not accessible) | unknown | unknown |

@@ -1,0 +1,146 @@
+## LAUNCH | Campaign launch: checks and assembly
+*C|Preflight checks failed|preflight_failed > 0|BLOCK launch|
+C|Created status is active but readback is not ok|created_status == "ACTIVE" and readback_ok == False|PAUSE! enable after verification|
+C|Readback mismatch found after creation|readback_mismatch > 0|TASK fix before enabling|
+C|Plan hash already exists|plan_hash_exists|BLOCK launch|plan key protects against duplicates
+C|Name is invalid|name_valid == False|BLOCK launch|
+C|Tracking object is not set in ad set|tracking_object_set == False|BLOCK launch|
+C|Optimization event does not match planned event|optimization_event != planned_event|BLOCK launch|
+C|Unproven planned daily budget is over 10 times target cost|planned_daily_budget > {K:10} * TCPA and proven == False|ALERT yellow start lower|
++C|Planned daily budget is under 2 times target cost|planned_daily_budget < {K:2} * TCPA|ALERT yellow not enough data|
+C|Planned daily budget is over 5 times typical daily budget|planned_daily_budget > {K:5} * typical_daily_budget|BLOCK launch confirm amount|
+C|Budget minor units are incorrect|budget_minor_units_ok == False|BLOCK launch|
+C|Campaign geo is not in sellable list|geo_can_sell == False|BLOCK launch|
+C|Dates are invalid|dates_valid == False|BLOCK launch|
+S|Non-retargeting audience size is under 200000|audience_size < {MIN:200000} and is_retargeting == False|ALERT yellow will burn out quickly|
+S|Customers are not excluded for new customers goal|goal == "new_customers" and customers_excluded == False|TASK add exclusion|
+S|Audience overlap is over 0.5|audience_overlap > {MAX:0.5}|ALERT yellow merge or exclude|
+S|Fewer than 3 ads planned|ads_planned < {MIN:3}|TASK add|
++S|More than 8 ads planned|ads_planned > {MAX:8}|TASK split: some will not get impressions|
+D|Video has no captions or cover|asset_type == "video" and (has_captions == False or has_cover == False)|TASK add|
+D|Headline length is over 40|headline_len > {MAX:40}|ALERT yellow will be cut in feed|
+D|CTA does not match page|cta_matches_page == False|TASK fix|
+C|Launch is on Friday at 16 or later|weekday == 4 and hour >= {H:16}|BLOCK launch until Monday|no one to notice failure over the weekend
+C|Launches today are 5 or more|launches_today >= {MAX:5}|BLOCK launch|
+C|Active object has no impressions today 2 or more hours after launch|hrs(launched_at) >= {H:2} and impressions_today == 0 and status == "ACTIVE"|ALERT red check moderation, dates and bid|
++C|Under 20% of budget used 24 or more hours after launch|hrs(launched_at) >= {H:24} and util(1) < {USE:0.2} and age() <= 2|ALERT yellow|
+C|First event is not seen with over 100 clicks today under 48 hours after launch|hrs(launched_at) < {H:48} and first_event_seen == False and clicks_today > {N:100}|ALERT red check tracking|
+C|Launch state is partial|launch_state == "partial"|TASK complete or remove created|
+C|Launch cannibal share is over 0.4|launch_cannibal_share > {MAX:0.4}|TASK compare total, not each separately|
+A|Rollback plan is not set for planned daily budget over 20 times target cost|rollback_plan_set == False and planned_daily_budget > {K:20} * TCPA|TASK record|
+
+## RELAUNCH | Relaunches and copies
+S|Requested clone budget is over half of daily budget|clone_requested and clone_budget > {K:0.5} * daily_budget|CONFIG start with half of budget|
+S|3-day spend dropped over 30% and CPA rose over 15% while clone is live|clone_live and chg(spend(3), spend(3,3)) < -{DROP:0.3} and chg(cpa(3), cpa(3,3)) > {UP:0.15}|TASK keep one|
+S|Live clones are 3 or more|clones_live >= {MAX:3}|BLOCK launch|
+S|7-day CPA is over 1.4 times target cost with 100 results and 7 days without refresh|life_results >= {MIN_N:100} and cpa(7) > {K:1.4} * TCPA and hrs(last_refresh_at) > {H:168}|DUP keep posts with reviews|
+S|Keep post ID is false for requested clone with over 100 social proof|clone_requested and keep_post_id == False and social_proof > {N:100}|CONFIG use same post|
+S|Relaunch requested under 14 days after pause with 0 changes|relaunch_requested and hrs(paused_at) < {H:336} and changes_since_pause == 0|BLOCK launch|Same result will happen without changes
+S|Relaunch asked with at least 1 change and lifetime ROAS at least 0.8x target on 10+ results|relaunch_requested and changes_since_pause >= 1 and life_roas >= {K:0.8} * TROAS and life_results >= {MIN_N:10}|LAUNCH with a small budget|
++S|Relaunch count is 2 or more and 7-day CPA is surely bad and over 1.25x target|relaunch_count >= {N:2} and sure_bad(7, 1) and cpa(7) > {MATERIAL:1.25} * TCPA|PAUSE! do not relaunch again|
+S|Learning limited over 21 days with 14-day CPA under 1.2x target and 10 or more 14-day results|learning_status == "LIMITED" and age() > {DAYS:21} and cpa(14) <= {K:1.2} * TCPA and results(14) >= {MIN_N:10}|DUP with a more frequent event|
+C|Account risk is high for a proven ad set|account_risk == "high" and proven|DUP to a backup ad account following platform rules|
+S|Clone to a new geo without localization: change language, currency and price|clone_requested and clone_geo_changed and localization_done == False|BLOCK launch|
+C|Active objects are 20 or more with under 3 7-day results per object|active_children >= {N:20} and results(7) / active_children < {MIN:3}|TASK rebuild into 3 to 5 ad sets|
+
+## GEO | Countries and languages
+*G|Mature 28-day ROAS is at least 1.2x target with 50 or more mature results and no own campaign|roas(28,MATURE) >= {K:1.2} * TROAS and results(28,MATURE) >= {MIN_N:50} and own_campaign == False|LAUNCH separate campaign|
+G|Geo share is over 10% and 14-day performance is bad|geo_share > {S:0.1} and sure_bad(14, {K:1.4})|TASK exclude geo or move to a separate campaign|
+G|Geo share is under 3% with 28-day CPA under 0.8x target and 5 or more 28-day results|geo_share < {S:0.03} and results(28) >= {MIN_N:5} and cpa(28) <= {K:0.8} * TCPA|LAUNCH separate test|
+G|28-day CPA is under 0.6x target but LTV ratio is under 0.5|cpa(28) < {A:0.6} * TCPA and ltv_ratio < {K:0.5}|TASK set custom target cost for the geo|
+G|No local payment method and 28-day checkout rate is under 0.6x ad account average|local_payment_ready == False and r("purchases","checkouts",28) < {K:0.6} * account_checkout_rate|TASK add payment method|
+G|Local currency is not shown and geo share is over 10%|local_currency_shown == False and geo_share > {S:0.1}|TASK|
+G|Ad language does not match and 14-day CTR is under 0.7x ad account average|ad_lang_matches == False and ctr(14) < {K:0.7} * account_ctr|TASK translate and verify with a native speaker|
+G|New geo: under 3 winning creatives are translated|geo_stage == "new" and winners_translated < {N:3}|TASK enter with the 3 best creatives|
++G|New geo: do not judge before spending 20x target cost|geo_stage == "new" and spend(28) < {K:20} * TCPA|BLOCK kill|
++G|Geo is new with 28-day spend at least 20x target cost and bad performance|geo_stage == "new" and spend(28) >= {K:20} * TCPA and sure_bad(28, {B:1.5})|PAUSE retry in 90 days|
+G|Delivery outside targeted geo is over 5%|delivery_outside_geo > {MAX:0.05}|TASK check living in or recently in location setting|
+G|VAT rate is over 20% and not included in target cost|vat_rate > {V:0.2} and vat_in_target == False|TASK include tax in target cost|
+G|Best region CPA is under 0.5x 28-day CPA with at least 30 results|region_cpa_best < {K:0.5} * cpa(28) and region_results >= {MIN_N:30}|TASK test in a separate ad set|
+G|Same language group has under 20 28-day results and 28-day CPA variance is under 20%|same_language_group and results(28) < {MIN_N:20} and abs(chg(cpa(28), language_group_cpa)) < {TOL:0.2}|TASK merge into one campaign|
+G|Local currency exchange rate dropped by more than 10%|local_fx_move < -{DROP:0.1}|TASK recalculate price and target cost|
+G|Category is not allowed|category_allowed == False|PAUSE! category is forbidden|
+
+## AUD | Audiences and placements
+S|Worst age CPA is over 2x 14-day CPA with over 20% share and 5x target spend|worst_age_cpa > {K:2} * cpa(14) and worst_age_share > {S:0.2} and worst_age_spend > {M:5} * TCPA|TASK test with a copy excluding it|Excluding immediately is dangerous as the algorithm might redistribute worse
+S|Worst placement share is over 15% with 0 results and spend over 3x target cost|worst_placement_share > {S:0.15} and worst_placement_results == 0 and worst_placement_spend > {K:3} * TCPA|TASK exclude placement|
+S|Audience network share is over 10% and landing page view rate is under 0.4x average|audience_network_share > {S:0.1} and an_lpv_rate < {K:0.4} * account_lpv_rate|TASK exclude audience network|
+S|Seed audience age is over 90 days|seed_age_days > {DAYS:90}|TASK update list|
+S|Seed audience size is under 1000|seed_size < {MIN:1000}|TASK expand source|
+S|Seed type is all users and buyers count is at least 1000|seed_type == "all_users" and buyers_count >= {MIN_N:1000}|TASK build based on high value buyers|
+S|Interest based 14-day CPA is over 1.2x broad twin CPA with at least 15 results|is_interest_based and cpa(14) > {K:1.2} * broad_twin_cpa and results(14) >= {MIN_N:15}|SHIFT to broad audience|
++S|Interest based ad set has no broad twin and 28-day spend is over 30x target cost|is_interest_based and broad_twin_exists == False and spend(28) > {K:30} * TCPA|DUP with broad audience|
+S|Retargeting 7-day frequency is over 8|is_retargeting and frequency_7d > {FREQ:8}|DOWN 30|
+S|Retargeting window is over 30 days without recency segments|is_retargeting and window_days_max > {DAYS:30} and segments_by_recency == False|TASK 1 to 3, 4 to 14, and 15 to 30 days|
+S|Retargeting does not exclude customers|is_retargeting and customers_excluded == False|TASK|
+S|Retargeting audience size dropped by more than 40%|is_retargeting and chg(audience_size, audience_size_prev) < -{DROP:0.4}|ALERT yellow check pixel and traffic|
+S|Reach share is over 70% and 7-day CPA trend is increasing|reach_share > {MAX:0.7} and trend("cpa",7) > 0|TASK expand|
+S|New reach share is under 20% and 7-day spend is over 10x target cost|new_reach_share < {MIN:0.2} and spend(7) > {K:10} * TCPA|REFRESH 3 or new audience|
+S|Gender CPA ratio is over 2 with at least 20 results per gender|gender_cpa_ratio > {K:2} and gender_results_min >= {MIN_N:20}|TASK use different creatives instead of excluding|
+S|Device CPA ratio is over 2 with at least 15 results per device|device_cpa_ratio > {K:2} and device_results_min >= {MIN_N:15}|TASK check landing page on this device|
+S|Minimum OS is not set but app minimum OS exists|min_os_set == False and app_min_os_exists|TASK specify minimum OS version|
+S|App over 200MB without Wi-Fi only targeting has low install rate|app_size_mb > {MB:200} and wifi_only == False and r("installs","clicks",7) < {K:0.7} * peer_med("installs",7) / peer_med("clicks",7)|TASK check Wi-Fi delivery|
+S|Expansion CPA is over 1.5x core CPA and takes over 40% share|expansion_on and expansion_cpa > {K:1.5} * core_cpa and expansion_share > {S:0.4}|TASK check copy without expansion|
+S|Exclusion list is older than 30 days|exclusion_age_days > {DAYS:30}|TASK update|
+S|Staff and testers are not excluded from audience|staff_excluded == False|TASK exclude|
+
+## ALMONEY | Alerts: money and ROAS
+*A|Ad account ROAS dropped by over 25% vs previous 14 days with at least 30 results|chg(roas(7,MATURE), roas(14,7+MATURE)) < -{DROP:0.25} and results(7,MATURE) >= {MIN_N:30}|ALERT red|
+A|Yesterday revenue is under 50% of 14-day median with at least 30 results in past 7 days|revenue(1) < {K:0.5} * med("revenue",14,1) and results(7,1) >= {MIN_N:30}|ALERT red|
+A|Profit is negative for 3 consecutive weeks|negative_weeks >= {N:3}|ALERT red review target costs and product|
+A|Spend increased by over 20% while revenue grew less than 5%|chg(spend(7), spend(7,7)) > {UP:0.2} and chg(revenue(7), revenue(7,7)) < {FLAT:0.05}|ALERT red money goes into saturation|
+A|7-day MER dropped below 80% of 28-day MER|mer_7d < {K:0.8} * mer_28d|ALERT yellow|
++A|Ad account revenue grew over 20% but company revenue grew less than 5%|chg(revenue(28), revenue(28,28)) > {UP:0.2} and company_revenue_change < {FLAT:0.05}|TASK check incrementality by pausing|
+A|Chargeback rate is over 0.7%|chargeback_rate > {MAX:0.007}|ALERT red risk for payment account|
+A|New customer acquisition cost increased by over 30% with at least 50 customers|chg(new_cac, new_cac_prev) > {UP:0.3} and new_customers >= {MIN_N:50}|ALERT yellow|
+C|Campaign lost more than 5 target costs in one day|spend(1) - revenue(1) / TROAS > {K:5} * TCPA and results_lag_ok|ALERT red|
+A|7-day average order value dropped by over 15% vs previous 28 days with at least 50 purchases|chg(aov(7), aov(28,7)) < -{DROP:0.15} and purchases(7) >= {MIN_N:50}|ALERT yellow check discounts and order contents|
+A|Actual renewals are below 85% of forecast with at least 50 expected|renewals_actual < {K:0.85} * renewals_forecast and renewals_forecast >= {MIN_N:50}|ALERT red target costs for new customers are too high|
+A|First hour trial cancel share is over 1.3x previous|cancel_1h_share > {K:1.3} * cancel_1h_share_prev|ALERT yellow check ad promise and payment screen|
+
+## ALDELIV | Alerts: spend and delivery
+*CS|Active object had zero spend yesterday after over 3 target costs in the week before|spend(1) == 0 and spend(7,1) > {K:3} * TCPA and status == "ACTIVE"|ALERT red check moderation, billing and dates|
+CS|Yesterday spend dropped over 50% vs the 7-day median with no changes in 72 hours|chg(spend(1), med("spend",7,1)) < -{DROP:0.5} and hrs(last_change_at) > {H:72}|ALERT yellow|
+CS|Yesterday spend more than doubled vs the 7-day median with no changes in 72 hours|chg(spend(1), med("spend",7,1)) > {UP:1.0} and hrs(last_change_at) > {H:72} and spend(1) > {K:3} * TCPA|ALERT red|
+A|Zero impressions today by 10 AM|hour >= {H:10} and impressions_today == 0|ALERT red|
+A|Last hour spend is over 3x typical hour and exceeds target cost|spend_last_hour > {K:3} * spend_hour_typical and spend_last_hour > TCPA|ALERT red|
+CS|Over 5000 impressions today with zero clicks|impressions_today > {N:5000} and clicks_today == 0|ALERT red check ad delivery and click tracking|
+CS|Spend coefficient of variation is over 0.6 for 7 days|cv("spend",7) > {CV:0.6} and age() >= 7|ALERT yellow|
+C|Less than 30% of active ad sets are spending with 5 or more active|children_spending_share < {MIN:0.3} and active_children >= {N:5}|TASK remove extra ad sets|
+S|Delivery is limited by bid|delivery_status == "BID_LIMITED"|TASK raise cap or change strategy|
+S|Delivery is limited by budget while 7-day cost is surely good|delivery_status == "BUDGET_LIMITED" and sure_good(7, 1)|TASK raise budget|
+S|Delivery is limited by audience|delivery_status == "AUDIENCE_LIMITED"|TASK expand|
+S|Quality, engagement and conversion rankings are below average|quality_ranking == "BELOW_AVERAGE" and engagement_ranking == "BELOW_AVERAGE" and conversion_ranking == "BELOW_AVERAGE"|REFRESH 3|
++S|Conversion ranking is below average while quality is not|quality_ranking != "BELOW_AVERAGE" and conversion_ranking == "BELOW_AVERAGE"|TASK fix page and offer|
+S|Auction win rate dropped below 70% of previous|auction_win_rate < {K:0.7} * auction_win_rate_prev|ALERT yellow|
+S|Night impression share is over 50%|night_impression_share > {MAX:0.5}|TASK check time zone and pacing|
+C|Campaign passed end date but should be running|until(end_date) < 0 and should_run|ALERT red|
++C|Campaign ends in less than 1 day but should be running|until(end_date) <= 1 and until(end_date) >= 0 and should_run|ALERT yellow extend|
+CS|Object is active but parent is paused|status == "ACTIVE" and parent_status == "PAUSED"|TASK clean up|
+S|Over 40% of spend goes to a single weekday|max_weekday_share > {MAX:0.4} and age() >= 14|ALERT yellow|
+A|Over 70% of 3 or more live campaigns dropped in delivery|campaigns_down_share > {S:0.7} and campaigns_live >= {N:3}|ALERT red reason is in ad account, not campaigns|
+
+## NOISE | Alert system: making it readable
+*X|3 or more identical alerts in 1 hour: merge them into one|same_alerts_1h >= {N:3}|CONFIG one alert with a list|
+X|Alert repeats without changes within 24 hours|alert_repeat and hrs(alert_first_at) < {H:24}|MARK mute until change or 24 hours|
+X|Alert resolved itself and notice was not sent|alert_resolved and resolve_notice_sent == False|REPORT problem resolved, lasted this long|
+X|Red alert unacknowledged for 1 hour|alert_level == "red" and alert_ack == False and hrs(alert_first_at) > {H:1}|ALERT red to the second person|
++X|Red alert unacknowledged for 4 hours|alert_level == "red" and alert_ack == False and hrs(alert_first_at) > {H:4}|TASK enable safe mode: only stops|
+X|More than 10 alerts today|alerts_today > {MAX:10}|TASK raise thresholds of the worst rules|
+X|Rule is noisy: 80% of alerts dismissed|alert_dismiss_share > {MAX:0.8} and alerts_30d >= {MIN_N:10}|SHADOW put rule in shadow mode|
+X|Alert has no action|alert_has_action == False|TASK add what to do|
+X|Alert has no numbers|alert_has_numbers == False|TASK add fact, norm, and difference|
+X|Collect yellow alerts into morning digest|alert_level == "yellow" and delivery == "instant"|CONFIG to digest|
+X|Only red alerts at night|quiet_hours and alert_level != "red"|MARK hold until morning|
+X|Alert delivery failed|alert_delivery_failed|RETRY backup channel|
++X|Alert channel silent for more than 24 hours|hrs(last_alert_channel_ok_at) > {H:24}|ALERT red check the messenger itself|
+X|Send test alert once a week|hrs(last_test_alert_at) > {H:168}|TASK send test alert|
+X|Show root cause and hide downstream alerts|root_alert_active and is_downstream|MARK hide downstream|
+X|Alert has more than 3 recipients|alert_recipients > {MAX:3}|TASK assign one owner|
+X|Rule has no owner|rule_owner_set == False|TASK assign owner|
+X|Alert threshold ignores day of the week|alert_uses_weekday == False and weekday_cv > {CV:0.2}|TASK compare with the same day|
+X|Share alert without minimum events|alert_min_n_set == False|TASK add minimum|
+X|Do not alert on small amounts at risk|money_at_risk < {K:1} * TCPA and alert_level != "red"|MARK drop|
+X|Sort alerts by money at risk|alerts_open >= 2 and alerts_sorted_by_money == False|CONFIG sort by amount|
+X|Alert open for more than 7 days|hrs(alert_first_at) > {H:168} and alert_resolved == False|TASK resolve or close with reason|
+X|Create rule for missed incident|incident_without_alert|TASK write rule based on incident|

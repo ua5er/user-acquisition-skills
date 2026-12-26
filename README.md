@@ -1,12 +1,13 @@
 # User acquisition skills by Vlad Yasinski: agent skills for app and subscription growth
 
-User Acquisition Skills is a set of twenty-five open agent skills for paid user acquisition, paywalls, onboarding funnels, unit economics, attribution, typed AI decision gates and competitor creative research in app and subscription businesses. They are written by [Vlad Yasinski](https://www.roimobi.com), an AI growth consultant in Warsaw with 10+ years of paid acquisition experience, and work in Claude Code, Codex, Cursor and other agents that read SKILL.md files.
+User Acquisition Skills is a set of twenty-six open agent skills for paid user acquisition, paywalls, onboarding funnels, unit economics, attribution, typed AI decision gates and competitor creative research in app and subscription businesses. They are written by [Vlad Yasinski](https://www.roimobi.com), an AI growth consultant in Warsaw with 10+ years of paid acquisition experience, and work in Claude Code, Codex, Cursor and other agents that read SKILL.md files.
 
 ## Try it free in the browser
 
 The skills are the method. The same methods also run as free tools on my site, with no install and no signup:
 
 - [Free ad creative checker](https://www.roimobi.com/tools/ad-checker?utm_source=github&utm_medium=readme&utm_campaign=user-acquisition-skills): paste your ad copy, get a score from 0 to 100 and the fixes, most important first. Built on the typed checks in `jev-marketing-gates`.
+- [1,000 ad automation rules](https://www.roimobi.com/open-source/ad-automation-rules?utm_source=github&utm_medium=readme&utm_campaign=user-acquisition-skills): search the whole rule library by job, level or words, no signup. The same rules run on your numbers with `ad-automation-rules`.
 - [Free synthetic audience ad test](https://www.roimobi.com/tools/synthetic-audience-ad-test?utm_source=github&utm_medium=readme&utm_campaign=user-acquisition-skills): show one ad or two to 1,000 virtual people and read the funnel per 1,000 virtual impressions, the objections and the verdict. Built on `synthetic-audience-panel`.
 
 ## Install
@@ -34,6 +35,7 @@ Then ask your agent in plain words, for example: "Audit this paywall", "Write ki
 | Skill | What it does |
 |---|---|
 | [`ua-kill-scale-rules`](skills/ua-kill-scale-rules/SKILL.md) | Writes kill, scale and budget pacing rules for Meta and TikTok from your CAC target, then applies them to a campaign export. |
+| [`ad-automation-rules`](skills/ad-automation-rules/SKILL.md) | 1,000 ad automation rules with an evaluator, a CLI and an MCP server. Reads daily numbers from Meta, TikTok, Google or Apple ads and proposes what to pause, cut, raise, refresh or check, with the rule id and the evidence. Never writes to an ad account. |
 | [`paywall-audit`](skills/paywall-audit/SKILL.md) | Audits a subscription paywall or checkout: message match, proof, price display, disclosure, CTA, with a ranked change list and test queue. Adapted in part from two MIT skills (see Credits). |
 | [`onboarding-web2app-funnel`](skills/onboarding-web2app-funnel/SKILL.md) | Produces distinct onboarding or web-to-app concepts with hypotheses, measurement plan and test order. |
 | [`unit-economics-check`](skills/unit-economics-check/SKILL.md) | Checks CAC, cohort LTV and payback from your own data and sets a safe CAC ceiling. |
@@ -58,6 +60,17 @@ Then ask your agent in plain words, for example: "Audit this paywall", "Write ki
 | [`payment-capi-tracking`](skills/payment-capi-tracking/SKILL.md) | Designs server-side purchase events from Stripe, RevenueCat or Adapty to Meta Conversions API and TikTok Events API: click ids, dedup, value, refunds, web2app, QA plan. |
 | [`spend-anomaly-alerts`](skills/spend-anomaly-alerts/SKILL.md) | Designs a daily ad account monitor: pacing, CPA, CPM and CTR spikes, zero-conversion spend and tracking drops, with history-based thresholds and a human approval queue. |
 | [`competitor-watch-weekly`](skills/competitor-watch-weekly/SKILL.md) | Weekly watch of competitor ads in public libraries and store pages: snapshots, week-over-week diff and a brief with new angles, survivors, price and paywall changes. |
+
+## Ad automation rules as an MCP server
+
+`ad-automation-rules` is a rule library plus one Python file with no packages to install. The file is a CLI, a Python module and an MCP server.
+
+```bash
+npx skills add ua5er/user-acquisition-skills --skill ad-automation-rules -a claude-code -g -y
+claude mcp add --scope user ad-automation-rules -- python3 ~/.claude/skills/ad-automation-rules/scripts/adrules.py mcp
+```
+
+Of the 1,000 rules, 867 are distinct and 133 are marked variants. 42 form a starter pack. Thresholds are starting points to tune on your own history. [Browse all the rules on roimobi.com](https://www.roimobi.com/open-source/ad-automation-rules?utm_source=github&utm_medium=readme&utm_campaign=user-acquisition-skills) or open [`catalog.csv`](skills/ad-automation-rules/references/catalog.csv).
 
 ## Claude + Jev: from competitor ads to tested concepts
 
@@ -126,6 +139,8 @@ This repository is released under the [MIT licence](LICENSE).
 - `paywalls` in [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), MIT, copyright 2025 Corey Haines.
 - `paywall-optimization` in [appeeky/aso-skills](https://github.com/appeeky/aso-skills), MIT, copyright 2026 Erencan.
 
-Their licence texts are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The other fourteen skills are original. Motion guidance referenced in the paywall case comes from [emilkowalski/skills](https://github.com/emilkowalski/skills) and [ibelick/ui-skills](https://github.com/ibelick/ui-skills), both MIT, and is not included here.
+Their licence texts are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Motion guidance referenced in the paywall case comes from [emilkowalski/skills](https://github.com/emilkowalski/skills) and [ibelick/ui-skills](https://github.com/ibelick/ui-skills), both MIT, and is not included here.
 
 Product and platform names (Meta, TikTok, Stripe, AppsFlyer, Adjust and others) belong to their owners and are used only to describe what the skills work with. This project is not affiliated with or endorsed by them.

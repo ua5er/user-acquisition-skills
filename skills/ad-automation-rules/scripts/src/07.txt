@@ -1,0 +1,94 @@
+## DATA | Data: can we trust it today
+CSD|Object status in warehouse differs from live status|status != status_live|BLOCK all reload object before decision|
+CSD|Daily budget in warehouse differs from live budget|daily_budget != daily_budget_live|BLOCK all reload budget before decision|
+A|Unattributed purchase share is over 20%|unattributed_purchase_share > {MAX:0.2}|TASK check UTM tags and source list|
+CSD|Reach is greater than impressions|reach(1) > impressions(1)|BLOCK all|
+CSD|Installs exceed clicks without view-through attribution|installs(7) > clicks(7) and view_through_included == False|ALERT yellow possible double counting or fraud|
+A|Renamed campaigns are unlinked|renamed_campaigns_unlinked > 0|TASK link by ID instead of name|
+A|Test ad accounts are included in data|test_accounts_in_data > 0|TASK exclude|
+A|Source provides rounded numbers with under 50 results|rounded_source and results(7) < {MIN_N:50}|ALERT yellow rounding distorts cost on low volume|
+
+## PACE | Spend caps and budget allocation
+A|Proven spend share is under 50% and 14-day matured ROAS is below target|proven_spend_share < {MIN:0.5} and roas(14,MATURE) < TROAS|SHIFT to proven objects|
+A|Cap unchanged for 30 days with ROAS at least 20% above target and high spend|hrs(cap_changed_at) > {H:720} and roas(28,MATURE) >= {K:1.2} * TROAS and spend(7) >= {USE:0.95} * 7 * daily_cap|TASK raise cap by 10 to 20%|
+A|Cap changed recently and ROAS dropped below 90% of target|hrs(cap_changed_at) < {H:336} and hrs(cap_changed_at) > {H2:120} and roas_since_cap < {K:0.9} * TROAS|TASK revert to previous cap|
+G|Spend share is over 1.5x profit share with high spend and results|spend_share > {K:1.5} * profit_share and spend(28) > {M:30} * TCPA and results(28) >= {MIN_N:20}|SHIFT 10% to segment with better return|
+C|CBO campaign top ad set takes over 80% of spend, starving new ones|is_cbo and top_child_share > {MAX:0.8} and new_children > 0|TASK move new ad sets to a separate campaign|
+A|Overlapping campaign pairs detected|overlapping_campaign_pairs > 0|TASK merge or split budgets|
+A|Friday afternoon and approver is away|weekday == 4 and hour >= {H:14} and approver_away|BLOCK raise|
+
+## GOAL | Targets, break-even cost and forecast
+A|Monthly loss limit is not set|loss_limit_set == False|TASK set loss limit|
++A|Monthly loss exceeded 50% of limit|month_loss > {K:0.5} * month_loss_limit|BLOCK launch|
++A|Monthly loss limit reached|month_loss >= month_loss_limit|ALERT red keep only proven objects|
+G|Target cost loosened 3 times in a row|target_loosened_times >= {N:3}|TASK return calculated target cost and decide segment fate|
+A|Stage targets not set while test spend share is over 0.1|stage_targets_set == False and test_spend_share > {MIN:0.1}|TASK separate cost limit for test|
+S|Manual mode active for 7 days|age() >= {DAYS:7} and manual_mode|REPORT if bid exists move bid; if no bid move budget; if shared budget decide on campaign|
+
+## SUBS | Subscriptions and apps
+*A|Trial to paid rate is below 85% of plan with at least 100 trials|r("purchases","trials",14,7) < {K:0.85} * planned_trial_to_paid and trials(14,7) >= {MIN_N:100}|TASK lower trial target cost|
+A|Day 1 cancel share is over 0.5 with at least 50 trials|cancel_d1_share > {MAX:0.5} and trials(7) >= {MIN_N:50}|TASK check ad promise against first screen|
+C|Day 1 cancel share is over 1.4x ad account average with at least 50 trials|cancel_d1_share > {K:1.4} * account_cancel_d1_share and trials(14) >= {MIN_N:50}|DOWN 20|
+C|First renewal rate is below 70% of ad account average with at least 50 due|renewal1_rate < {K:0.7} * account_renewal1_rate and renewals_due >= {MIN_N:50}|DOWN 20|
++C|First renewal rate is over 20% higher than ad account average with at least 50 due|renewal1_rate > {K:1.2} * account_renewal1_rate and renewals_due >= {MIN_N:50}|TASK raise allowed campaign cost|
+A|Billing retry share is over 0.1|billing_retry_share > {MAX:0.1}|TASK enable grace period and reminders|
+A|Annual plan share dropped by over 5 percentage points|annual_share < annual_share_prev - {PP:0.05}|TASK recalculate target cost as first payment decreased|
+A|Used store fee does not match actual store fee|store_fee_used != store_fee_actual|TASK recalculate margin|
+A|Web net margin is over 1.1x store margin while under 20% of traffic goes to web|web_net_margin > {K:1.1} * store_net_margin and web_traffic_share < {S:0.2}|TASK test web payment ads|
+A|Paywall changed less than 7 days ago: do not compare with old|hrs(paywall_changed_at) < {H:168}|BLOCK raise|
+A|Paywall winner applied and targets updated before paywall change: recalculate target|paywall_winner_applied and hrs(targets_updated_at) > hrs(paywall_changed_at)|TASK|
+C|Signup rate is below 0.5 of ad account average with at least 200 installs|r("signups","installs",7) < {K:0.5} * account_signup_rate and installs(7) >= {MIN_N:200}|DOWN 30|
+C|Day 1 retention is below 0.5 of ad account average with at least 200 installs|d1_retention < {K:0.5} * account_d1_retention and installs(7) >= {MIN_N:200}|DOWN 30|
+A|Day 7 retention is below 0.8 of previous with at least 500 in cohort|d7_retention < {K:0.8} * d7_retention_prev and cohort_n >= {MIN_N:500}|ALERT red product problem not ads|
+A|Free user cost is greater than free user value|free_user_cost > free_user_value|TASK limit free volume|
+A|AI cost share is over 0.3|ai_cost_share > {MAX:0.3}|BLOCK raise|spend growth will accelerate loss
+A|Reinstall share is over 0.15|reinstall_share > {MAX:0.15}|TASK separate returning users from new|
+C|Existing payer share is over 0.3 while goal is new customers|existing_payer_share > {MAX:0.3} and goal == "new_customers"|TASK exclude payers|
+C|Winback campaign is surely good|is_winback and sure_good(28, 0.9)|UP 15|
+A|Price test age is over 365 days|price_test_age_days > {DAYS:365}|TASK price test|
+A|Trial length days changed: early numbers are not comparable|trial_length_days != trial_length_days_prev|BLOCK kill|
+A|Store rating dropped by over 0.2 while installs grew by over 0.3|store_rating < store_rating_prev - {DROP:0.2} and chg(installs(7), installs(7,7)) > {UP:0.3}|TASK check ad promise|
+
+## SHOP | Catalog and ecommerce
+*C|Product spend with no sale is over 3 times target cost|product_spend_no_sale > {K:3} * TCPA|TASK exclude product from set|
+A|Catalog not updated for over 24 hours|hrs(catalog_updated_at) > {H:24}|ALERT red|
++A|Catalog rejected share is over 0.05|catalog_rejected_share > {MAX:0.05}|TASK fix fields|
+A|Catalog price mismatch is greater than 0|catalog_price_mismatch > 0|BLOCK raise|
+A|Catalog incomplete share is over 0.1|catalog_incomplete_share > {MAX:0.1}|TASK fill in|
+A|Catalog match rate is below 0.9|catalog_match_rate < {MIN:0.9}|TASK check identifiers|
+C|Bestseller impression share is below 0.05 with stock over 50|bestseller_impression_share < {MIN:0.05} and bestseller_stock > {N:50}|TASK separate set for bestsellers|
+C|Low margin spend share is over 0.3|low_margin_spend_share > {MAX:0.3}|TASK split sets by margin|
+C|ROAS meets target but margin ROAS is below 1 with at least 20 results|roas(14,MATURE) >= TROAS and margin_roas < 1 and results(14,MATURE) >= {MIN_N:20}|DOWN 20|profit matters not revenue
+C|AOV is below free shipping threshold with shipping loss greater than 0|aov(28) < free_shipping_threshold and shipping_loss > 0|TASK set or threshold|
+A|Discount repeat rate is below 0.5 of full price repeat rate with discount share over 0.3|discount_repeat_rate < {K:0.5} * full_price_repeat_rate and discount_share > {S:0.3}|TASK lower discount share|
+C|Abandoned carts are at least 200 while cart campaign does not exist|abandoned_carts_7d >= {N:200} and cart_campaign_exists == False|LAUNCH cart reminder|
+A|Delivery days are over 1.5 times previous delivery days|delivery_days > {K:1.5} * delivery_days_prev|BLOCK raise|
+A|Stock age is over 90 days with over 100 left and margin over 0.3|stock_age_days > {DAYS:90} and stock_left > {N:100} and margin > {M:0.3}|TASK separate set with discount|
+C|Cash on delivery buyout rate is under 60%|cod_buyout_rate < {MIN:0.6}|TASK calculate cost per paid order|
+A|30-day repeat purchase rate dropped by over 20% for cohort of 300 or more|repeat_30d < {K:0.8} * repeat_30d_prev and cohort_n >= {MIN_N:300}|TASK recalculate LTV|
+
+## LEAD | Leads and sales team deals
+*C|100 or more leads in 28 days but 0 won deals|leads(28) >= {MIN_N:100} and won_deals_28d == 0|DOWN 30 check lead quality|
+C|Qualified lead share is under 30% with 50 or more leads in 14 days|qualified_share < {MIN:0.3} and leads(14) >= {MIN_N:50}|TASK add question to form|
+C|Cost per qualified lead in 14 days is over 2x target with 5 or more qualified leads|spend(14) / qualified_leads_14d > {K:2} * target_cpql and qualified_leads_14d >= {MIN_N:5}|DOWN 30|
+A|Lead response time is over 15 minutes|lead_response_min > {MAX:15}|TASK set up quick reply|response speed changes deal cost more than bid
+A|Yesterday leads exceed daily capacity by over 10%|leads(1) > {K:1.1} * leads_capacity_day|BLOCK raise|
+A|Yesterday leads exceed CRM leads by over 10% with 10 or more leads|leads(1) > {K:1.1} * crm_leads_yday and leads(1) >= {MIN_N:10}|ALERT red|
+A|Duplicate lead share is over 20%|duplicate_lead_share > {MAX:0.2}|TASK exclude past leads|
+C|Instant form qualified share is under 60% of site qualified share|lead_source == "instant_form" and qualified_share < {K:0.6} * site_qualified_share|TASK make form harder or drive to site|
+A|Offline events are not sent|offline_events_sent == False|TASK send qualified and deal events|
+C|Invalid contact share is over 15%|invalid_contact_share > {MAX:0.15}|TASK validate number in form|
+A|Deal cycle days exceed attribution days|deal_cycle_days > attribution_days|TASK decide based on qualified leads|
+C|Weekend lead loss is over 30%|weekend_lead_loss > {MAX:0.3}|TASK lower weekend impressions or assign on-call rep|
+
+## KILL | Pause what loses money
+D|Ad is worst in ad set for 3 weeks with 21-day CPA over 1.25x target cost|weeks_worst_in_group >= {N:3} and siblings() >= 2 and sure_bad(21, 1) and cpa(21) > {MATERIAL:1.25} * TCPA|PAUSE|
+C|Campaign loss reached or exceeded loss limit|campaign_loss >= campaign_loss_limit|PAUSE!|limit is set before launch so there is no dispute
+
+## BID | Bids and cost caps
+S|Cost cap twin has 14-day CPA under 85% of original with 30 or more results|cap_twin_exists and twin_cpa_14d <= {K:0.85} * cpa(14) and twin_results_14d >= {MIN_N:30}|SHIFT to cost cap twin|
+S|Planned bid up but 7-day CPA is over 95% of target cost|planned_bid_up and cpa(7) > {K:0.95} * TCPA|BLOCK raise|
+
+## ALMONEY | Alerts: money and ROAS
+A|Top campaign profit share is over 70%|top_campaign_profit_share > {MAX:0.7}|ALERT yellow prepare replacement|
+A|7-day CPA grew by over 5% for two consecutive weeks|cpa(7) > {K:1.05} * cpa(7,7) and cpa(7,7) > {K:1.05} * cpa(7,14)|ALERT yellow slow growth is easy to miss|
