@@ -1,0 +1,1488 @@
+{
+"now": "2017-08-31T08:00:00+00:00",
+"today": "2017-08-31",
+"zero_fill": true,
+"params": {
+"TCPA": 34,
+"MIN_BUDGET": 1
+},
+"entities": [
+{
+"id": "acc",
+"level": "account",
+"days": [
+{
+"date": "2017-08-17",
+"spend": 51.58,
+"impressions": 182908,
+"clicks": 39,
+"purchases": 8
+},
+{
+"date": "2017-08-18",
+"spend": 553.85,
+"impressions": 1712165,
+"clicks": 374,
+"purchases": 27
+},
+{
+"date": "2017-08-19",
+"spend": 1572.64,
+"impressions": 5724962,
+"clicks": 1011,
+"purchases": 44
+},
+{
+"date": "2017-08-20",
+"spend": 1734.7,
+"impressions": 6299253,
+"clicks": 1057,
+"purchases": 41
+},
+{
+"date": "2017-08-21",
+"spend": 1031.22,
+"impressions": 3710697,
+"clicks": 639,
+"purchases": 36
+},
+{
+"date": "2017-08-22",
+"spend": 922.09,
+"impressions": 4006793,
+"clicks": 558,
+"purchases": 45
+},
+{
+"date": "2017-08-23",
+"spend": 2982.38,
+"impressions": 12760760,
+"clicks": 1745,
+"purchases": 100
+},
+{
+"date": "2017-08-24",
+"spend": 1442.94,
+"impressions": 5485849,
+"clicks": 842,
+"purchases": 33
+},
+{
+"date": "2017-08-25",
+"spend": 2200.09,
+"impressions": 9603946,
+"clicks": 1276,
+"purchases": 64
+},
+{
+"date": "2017-08-26",
+"spend": 1925.1,
+"impressions": 7247893,
+"clicks": 1149,
+"purchases": 43
+},
+{
+"date": "2017-08-27",
+"spend": 631.04,
+"impressions": 2356114,
+"clicks": 375,
+"purchases": 20
+},
+{
+"date": "2017-08-28",
+"spend": 1389.67,
+"impressions": 6146876,
+"clicks": 788,
+"purchases": 48
+},
+{
+"date": "2017-08-29",
+"spend": 1881.31,
+"impressions": 8402999,
+"clicks": 1056,
+"purchases": 47
+},
+{
+"date": "2017-08-30",
+"spend": 1301.63,
+"impressions": 4872373,
+"clicks": 765,
+"purchases": 29
+}
+]
+},
+{
+"id": "916",
+"level": "campaign",
+"parent": "acc",
+"status": "ACTIVE",
+"days": [
+{
+"date": "2017-08-17",
+"spend": 51.58,
+"impressions": 182908,
+"clicks": 39,
+"purchases": 8
+},
+{
+"date": "2017-08-18",
+"spend": 29.58,
+"impressions": 110621,
+"clicks": 22,
+"purchases": 6
+},
+{
+"date": "2017-08-19",
+"spend": 7.21,
+"impressions": 30089,
+"clicks": 6,
+"purchases": 1
+},
+{
+"date": "2017-08-25",
+"spend": 0.0,
+"impressions": 1448,
+"clicks": 0,
+"purchases": 1
+},
+{
+"date": "2017-08-26",
+"spend": 16.34,
+"impressions": 32068,
+"clicks": 12,
+"purchases": 0
+},
+{
+"date": "2017-08-27",
+"spend": 21.91,
+"impressions": 48387,
+"clicks": 16,
+"purchases": 4
+},
+{
+"date": "2017-08-29",
+"spend": 1.51,
+"impressions": 17527,
+"clicks": 1,
+"purchases": 0
+},
+{
+"date": "2017-08-30",
+"spend": 21.58,
+"impressions": 59877,
+"clicks": 17,
+"purchases": 4
+}
+]
+},
+{
+"id": "936",
+"level": "campaign",
+"parent": "acc",
+"status": "ACTIVE",
+"days": [
+{
+"date": "2017-08-18",
+"spend": 311.35,
+"impressions": 791939,
+"clicks": 222,
+"purchases": 18
+},
+{
+"date": "2017-08-19",
+"spend": 305.22,
+"impressions": 831541,
+"clicks": 215,
+"purchases": 27
+},
+{
+"date": "2017-08-20",
+"spend": 369.22,
+"impressions": 1045174,
+"clicks": 260,
+"purchases": 18
+},
+{
+"date": "2017-08-21",
+"spend": 323.72,
+"impressions": 906820,
+"clicks": 226,
+"purchases": 21
+},
+{
+"date": "2017-08-22",
+"spend": 237.82,
+"impressions": 771592,
+"clicks": 163,
+"purchases": 25
+},
+{
+"date": "2017-08-23",
+"spend": 292.8,
+"impressions": 902849,
+"clicks": 193,
+"purchases": 20
+},
+{
+"date": "2017-08-24",
+"spend": 88.73,
+"impressions": 290089,
+"clicks": 63,
+"purchases": 11
+},
+{
+"date": "2017-08-25",
+"spend": 146.5,
+"impressions": 371119,
+"clicks": 102,
+"purchases": 13
+},
+{
+"date": "2017-08-26",
+"spend": 470.61,
+"impressions": 1194350,
+"clicks": 299,
+"purchases": 4
+},
+{
+"date": "2017-08-27",
+"spend": 97.28,
+"impressions": 278581,
+"clicks": 66,
+"purchases": 6
+},
+{
+"date": "2017-08-28",
+"spend": 90.32,
+"impressions": 270171,
+"clicks": 62,
+"purchases": 6
+},
+{
+"date": "2017-08-29",
+"spend": 110.54,
+"impressions": 332923,
+"clicks": 78,
+"purchases": 6
+},
+{
+"date": "2017-08-30",
+"spend": 49.26,
+"impressions": 141039,
+"clicks": 35,
+"purchases": 8
+}
+]
+},
+{
+"id": "1178",
+"level": "campaign",
+"parent": "acc",
+"status": "ACTIVE",
+"days": [
+{
+"date": "2017-08-18",
+"spend": 212.92,
+"impressions": 809605,
+"clicks": 130,
+"purchases": 3
+},
+{
+"date": "2017-08-19",
+"spend": 1260.21,
+"impressions": 4863332,
+"clicks": 790,
+"purchases": 16
+},
+{
+"date": "2017-08-20",
+"spend": 1365.48,
+"impressions": 5254079,
+"clicks": 797,
+"purchases": 23
+},
+{
+"date": "2017-08-21",
+"spend": 707.5,
+"impressions": 2803877,
+"clicks": 413,
+"purchases": 15
+},
+{
+"date": "2017-08-22",
+"spend": 684.27,
+"impressions": 3235201,
+"clicks": 395,
+"purchases": 20
+},
+{
+"date": "2017-08-23",
+"spend": 2689.58,
+"impressions": 11857911,
+"clicks": 1552,
+"purchases": 80
+},
+{
+"date": "2017-08-24",
+"spend": 1354.21,
+"impressions": 5195760,
+"clicks": 779,
+"purchases": 22
+},
+{
+"date": "2017-08-25",
+"spend": 2053.59,
+"impressions": 9231379,
+"clicks": 1174,
+"purchases": 50
+},
+{
+"date": "2017-08-26",
+"spend": 1438.15,
+"impressions": 6021475,
+"clicks": 838,
+"purchases": 39
+},
+{
+"date": "2017-08-27",
+"spend": 511.85,
+"impressions": 2029146,
+"clicks": 293,
+"purchases": 10
+},
+{
+"date": "2017-08-28",
+"spend": 1299.35,
+"impressions": 5876705,
+"clicks": 726,
+"purchases": 42
+},
+{
+"date": "2017-08-29",
+"spend": 1769.26,
+"impressions": 8052549,
+"clicks": 977,
+"purchases": 41
+},
+{
+"date": "2017-08-30",
+"spend": 1230.79,
+"impressions": 4671457,
+"clicks": 713,
+"purchases": 17
+}
+]
+},
+{
+"id": "916 age 30-34 M",
+"level": "adset",
+"parent": "916",
+"status": "ACTIVE",
+"daily_budget": 15.57,
+"days": [
+{
+"date": "2017-08-17",
+"spend": 12.08,
+"impressions": 60873,
+"clicks": 9,
+"purchases": 4
+},
+{
+"date": "2017-08-29",
+"spend": 0.0,
+"impressions": 10972,
+"clicks": 0,
+"purchases": 0
+},
+{
+"date": "2017-08-30",
+"spend": 15.26,
+"impressions": 34224,
+"clicks": 12,
+"purchases": 3
+}
+]
+},
+{
+"id": "916 age 35-39 M",
+"level": "adset",
+"parent": "916",
+"status": "ACTIVE",
+"daily_budget": 9.27,
+"days": [
+{
+"date": "2017-08-17",
+"spend": 2.61,
+"impressions": 8554,
+"clicks": 2,
+"purchases": 1
+},
+{
+"date": "2017-08-18",
+"spend": 9.09,
+"impressions": 35714,
+"clicks": 6,
+"purchases": 3
+},
+{
+"date": "2017-08-30",
+"spend": 6.32,
+"impressions": 25653,
+"clicks": 5,
+"purchases": 1
+}
+]
+},
+{
+"id": "916 age 40-44 M",
+"level": "adset",
+"parent": "916",
+"status": "ACTIVE",
+"daily_budget": 8.64,
+"days": [
+{
+"date": "2017-08-18",
+"spend": 8.47,
+"impressions": 28076,
+"clicks": 7,
+"purchases": 2
+},
+{
+"date": "2017-08-19",
+"spend": 7.21,
+"impressions": 30089,
+"clicks": 6,
+"purchases": 1
+}
+]
+},
+{
+"id": "916 age 45-49 M",
+"level": "adset",
+"parent": "916",
+"status": "ACTIVE",
+"daily_budget": 19.2,
+"days": [
+{
+"date": "2017-08-17",
+"spend": 18.82,
+"impressions": 51689,
+"clicks": 14,
+"purchases": 1
+}
+]
+},
+{
+"id": "916 age 30-34 F",
+"level": "adset",
+"parent": "916",
+"status": "ACTIVE",
+"daily_budget": 18.43,
+"days": [
+{
+"date": "2017-08-17",
+"spend": 18.07,
+"impressions": 61792,
+"clicks": 14,
+"purchases": 2
+},
+{
+"date": "2017-08-18",
+"spend": 12.02,
+"impressions": 46831,
+"clicks": 9,
+"purchases": 1
+},
+{
+"date": "2017-08-26",
+"spend": 6.96,
+"impressions": 14204,
+"clicks": 5,
+"purchases": 0
+},
+{
+"date": "2017-08-27",
+"spend": 9.43,
+"impressions": 22221,
+"clicks": 7,
+"purchases": 1
+},
+{
+"date": "2017-08-29",
+"spend": 1.51,
+"impressions": 6555,
+"clicks": 1,
+"purchases": 0
+}
+]
+},
+{
+"id": "916 age 35-39 F",
+"level": "adset",
+"parent": "916",
+"status": "ACTIVE",
+"daily_budget": 5.73,
+"days": [
+{
+"date": "2017-08-27",
+"spend": 5.62,
+"impressions": 11155,
+"clicks": 4,
+"purchases": 1
+}
+]
+},
+{
+"id": "916 age 40-44 F",
+"level": "adset",
+"parent": "916",
+"status": "ACTIVE",
+"daily_budget": 1.15,
+"days": [
+{
+"date": "2017-08-27",
+"spend": 1.13,
+"impressions": 3812,
+"clicks": 1,
+"purchases": 1
+}
+]
+},
+{
+"id": "916 age 45-49 F",
+"level": "adset",
+"parent": "916",
+"status": "ACTIVE",
+"daily_budget": 9.57,
+"days": [
+{
+"date": "2017-08-25",
+"spend": 0.0,
+"impressions": 1448,
+"clicks": 0,
+"purchases": 1
+},
+{
+"date": "2017-08-26",
+"spend": 9.38,
+"impressions": 17864,
+"clicks": 7,
+"purchases": 0
+},
+{
+"date": "2017-08-27",
+"spend": 5.73,
+"impressions": 11199,
+"clicks": 4,
+"purchases": 1
+}
+]
+},
+{
+"id": "936 age 30-34 M",
+"level": "adset",
+"parent": "936",
+"status": "ACTIVE",
+"daily_budget": 35.02,
+"days": [
+{
+"date": "2017-08-18",
+"spend": 15.94,
+"impressions": 70843,
+"clicks": 13,
+"purchases": 8
+},
+{
+"date": "2017-08-19",
+"spend": 0.0,
+"impressions": 8598,
+"clicks": 0,
+"purchases": 2
+},
+{
+"date": "2017-08-20",
+"spend": 7.81,
+"impressions": 20759,
+"clicks": 6,
+"purchases": 1
+},
+{
+"date": "2017-08-21",
+"spend": 8.08,
+"impressions": 86116,
+"clicks": 7,
+"purchases": 2
+},
+{
+"date": "2017-08-22",
+"spend": 18.75,
+"impressions": 136563,
+"clicks": 13,
+"purchases": 14
+},
+{
+"date": "2017-08-23",
+"spend": 17.67,
+"impressions": 96441,
+"clicks": 11,
+"purchases": 7
+},
+{
+"date": "2017-08-24",
+"spend": 4.57,
+"impressions": 21565,
+"clicks": 5,
+"purchases": 1
+},
+{
+"date": "2017-08-25",
+"spend": 5.63,
+"impressions": 15101,
+"clicks": 4,
+"purchases": 2
+},
+{
+"date": "2017-08-26",
+"spend": 4.88,
+"impressions": 22197,
+"clicks": 4,
+"purchases": 2
+},
+{
+"date": "2017-08-27",
+"spend": 8.92,
+"impressions": 31161,
+"clicks": 7,
+"purchases": 4
+},
+{
+"date": "2017-08-28",
+"spend": 34.33,
+"impressions": 99890,
+"clicks": 22,
+"purchases": 2
+},
+{
+"date": "2017-08-29",
+"spend": 0.72,
+"impressions": 13975,
+"clicks": 1,
+"purchases": 1
+},
+{
+"date": "2017-08-30",
+"spend": 10.21,
+"impressions": 35316,
+"clicks": 7,
+"purchases": 3
+}
+]
+},
+{
+"id": "936 age 35-39 M",
+"level": "adset",
+"parent": "936",
+"status": "ACTIVE",
+"daily_budget": 18.74,
+"days": [
+{
+"date": "2017-08-18",
+"spend": 12.09,
+"impressions": 39816,
+"clicks": 9,
+"purchases": 0
+},
+{
+"date": "2017-08-20",
+"spend": 0.0,
+"impressions": 2936,
+"clicks": 0,
+"purchases": 0
+},
+{
+"date": "2017-08-21",
+"spend": 14.01,
+"impressions": 63729,
+"clicks": 10,
+"purchases": 4
+},
+{
+"date": "2017-08-22",
+"spend": 2.61,
+"impressions": 16161,
+"clicks": 2,
+"purchases": 0
+},
+{
+"date": "2017-08-23",
+"spend": 1.83,
+"impressions": 4726,
+"clicks": 1,
+"purchases": 1
+},
+{
+"date": "2017-08-25",
+"spend": 1.05,
+"impressions": 3029,
+"clicks": 1,
+"purchases": 1
+},
+{
+"date": "2017-08-27",
+"spend": 1.46,
+"impressions": 4423,
+"clicks": 1,
+"purchases": 1
+},
+{
+"date": "2017-08-28",
+"spend": 9.14,
+"impressions": 34094,
+"clicks": 6,
+"purchases": 1
+},
+{
+"date": "2017-08-29",
+"spend": 18.37,
+"impressions": 50392,
+"clicks": 13,
+"purchases": 2
+},
+{
+"date": "2017-08-30",
+"spend": 5.08,
+"impressions": 24087,
+"clicks": 4,
+"purchases": 2
+}
+]
+},
+{
+"id": "936 age 40-44 M",
+"level": "adset",
+"parent": "936",
+"status": "ACTIVE",
+"daily_budget": 18.93,
+"days": [
+{
+"date": "2017-08-19",
+"spend": 2.91,
+"impressions": 4851,
+"clicks": 2,
+"purchases": 1
+},
+{
+"date": "2017-08-21",
+"spend": 6.0,
+"impressions": 22422,
+"clicks": 6,
+"purchases": 3
+},
+{
+"date": "2017-08-22",
+"spend": 18.56,
+"impressions": 50991,
+"clicks": 12,
+"purchases": 2
+},
+{
+"date": "2017-08-23",
+"spend": 8.92,
+"impressions": 52133,
+"clicks": 6,
+"purchases": 3
+},
+{
+"date": "2017-08-24",
+"spend": 5.28,
+"impressions": 19603,
+"clicks": 4,
+"purchases": 1
+},
+{
+"date": "2017-08-25",
+"spend": 11.81,
+"impressions": 22628,
+"clicks": 8,
+"purchases": 0
+},
+{
+"date": "2017-08-27",
+"spend": 2.65,
+"impressions": 10090,
+"clicks": 2,
+"purchases": 1
+},
+{
+"date": "2017-08-28",
+"spend": 4.13,
+"impressions": 10569,
+"clicks": 4,
+"purchases": 1
+},
+{
+"date": "2017-08-29",
+"spend": 1.32,
+"impressions": 12123,
+"clicks": 2,
+"purchases": 0
+},
+{
+"date": "2017-08-30",
+"spend": 13.11,
+"impressions": 28780,
+"clicks": 8,
+"purchases": 1
+}
+]
+},
+{
+"id": "936 age 45-49 M",
+"level": "adset",
+"parent": "936",
+"status": "ACTIVE",
+"daily_budget": 121.69,
+"days": [
+{
+"date": "2017-08-18",
+"spend": 4.49,
+"impressions": 12397,
+"clicks": 3,
+"purchases": 1
+},
+{
+"date": "2017-08-19",
+"spend": 2.52,
+"impressions": 11702,
+"clicks": 2,
+"purchases": 1
+},
+{
+"date": "2017-08-20",
+"spend": 0.0,
+"impressions": 1980,
+"clicks": 0,
+"purchases": 2
+},
+{
+"date": "2017-08-21",
+"spend": 18.66,
+"impressions": 55075,
+"clicks": 13,
+"purchases": 1
+},
+{
+"date": "2017-08-22",
+"spend": 55.21,
+"impressions": 156334,
+"clicks": 35,
+"purchases": 2
+},
+{
+"date": "2017-08-23",
+"spend": 119.3,
+"impressions": 341920,
+"clicks": 72,
+"purchases": 1
+},
+{
+"date": "2017-08-24",
+"spend": 25.76,
+"impressions": 79420,
+"clicks": 17,
+"purchases": 1
+},
+{
+"date": "2017-08-25",
+"spend": 4.01,
+"impressions": 19198,
+"clicks": 3,
+"purchases": 2
+},
+{
+"date": "2017-08-27",
+"spend": 0.0,
+"impressions": 839,
+"clicks": 0,
+"purchases": 0
+},
+{
+"date": "2017-08-28",
+"spend": 4.09,
+"impressions": 12136,
+"clicks": 3,
+"purchases": 0
+},
+{
+"date": "2017-08-29",
+"spend": 0.95,
+"impressions": 5403,
+"clicks": 1,
+"purchases": 0
+},
+{
+"date": "2017-08-30",
+"spend": 0.18,
+"impressions": 5469,
+"clicks": 1,
+"purchases": 2
+}
+]
+},
+{
+"id": "936 age 30-34 F",
+"level": "adset",
+"parent": "936",
+"status": "ACTIVE",
+"daily_budget": 42.43,
+"days": [
+{
+"date": "2017-08-18",
+"spend": 1.54,
+"impressions": 10075,
+"clicks": 1,
+"purchases": 0
+},
+{
+"date": "2017-08-19",
+"spend": 41.6,
+"impressions": 162528,
+"clicks": 30,
+"purchases": 10
+},
+{
+"date": "2017-08-20",
+"spend": 34.49,
+"impressions": 121957,
+"clicks": 23,
+"purchases": 5
+},
+{
+"date": "2017-08-21",
+"spend": 12.91,
+"impressions": 93637,
+"clicks": 10,
+"purchases": 5
+},
+{
+"date": "2017-08-22",
+"spend": 38.51,
+"impressions": 195225,
+"clicks": 29,
+"purchases": 4
+},
+{
+"date": "2017-08-23",
+"spend": 28.43,
+"impressions": 90834,
+"clicks": 22,
+"purchases": 2
+},
+{
+"date": "2017-08-24",
+"spend": 32.67,
+"impressions": 112554,
+"clicks": 22,
+"purchases": 7
+},
+{
+"date": "2017-08-25",
+"spend": 33.67,
+"impressions": 102660,
+"clicks": 28,
+"purchases": 4
+},
+{
+"date": "2017-08-28",
+"spend": 29.22,
+"impressions": 98812,
+"clicks": 20,
+"purchases": 2
+},
+{
+"date": "2017-08-29",
+"spend": 0.89,
+"impressions": 9142,
+"clicks": 1,
+"purchases": 0
+}
+]
+},
+{
+"id": "936 age 35-39 F",
+"level": "adset",
+"parent": "936",
+"status": "ACTIVE",
+"daily_budget": 120.3,
+"days": [
+{
+"date": "2017-08-18",
+"spend": 13.87,
+"impressions": 45757,
+"clicks": 10,
+"purchases": 5
+},
+{
+"date": "2017-08-19",
+"spend": 117.94,
+"impressions": 304455,
+"clicks": 85,
+"purchases": 5
+},
+{
+"date": "2017-08-20",
+"spend": 48.88,
+"impressions": 146215,
+"clicks": 37,
+"purchases": 5
+},
+{
+"date": "2017-08-21",
+"spend": 0.0,
+"impressions": 1107,
+"clicks": 0,
+"purchases": 0
+},
+{
+"date": "2017-08-22",
+"spend": 0.0,
+"impressions": 1030,
+"clicks": 0,
+"purchases": 1
+},
+{
+"date": "2017-08-23",
+"spend": 12.08,
+"impressions": 42240,
+"clicks": 9,
+"purchases": 3
+},
+{
+"date": "2017-08-24",
+"spend": 13.54,
+"impressions": 35537,
+"clicks": 10,
+"purchases": 1
+},
+{
+"date": "2017-08-25",
+"spend": 0.0,
+"impressions": 1238,
+"clicks": 0,
+"purchases": 0
+},
+{
+"date": "2017-08-28",
+"spend": 9.41,
+"impressions": 14670,
+"clicks": 7,
+"purchases": 0
+},
+{
+"date": "2017-08-29",
+"spend": 81.39,
+"impressions": 228646,
+"clicks": 55,
+"purchases": 2
+},
+{
+"date": "2017-08-30",
+"spend": 20.68,
+"impressions": 47387,
+"clicks": 15,
+"purchases": 0
+}
+]
+},
+{
+"id": "936 age 40-44 F",
+"level": "adset",
+"parent": "936",
+"status": "ACTIVE",
+"daily_budget": 122.47,
+"days": [
+{
+"date": "2017-08-18",
+"spend": 63.62,
+"impressions": 175362,
+"clicks": 44,
+"purchases": 0
+},
+{
+"date": "2017-08-19",
+"spend": 120.07,
+"impressions": 291943,
+"clicks": 81,
+"purchases": 7
+},
+{
+"date": "2017-08-20",
+"spend": 5.56,
+"impressions": 13299,
+"clicks": 4,
+"purchases": 2
+},
+{
+"date": "2017-08-21",
+"spend": 6.96,
+"impressions": 21663,
+"clicks": 5,
+"purchases": 0
+},
+{
+"date": "2017-08-23",
+"spend": 64.54,
+"impressions": 155487,
+"clicks": 46,
+"purchases": 1
+},
+{
+"date": "2017-08-25",
+"spend": 25.44,
+"impressions": 62296,
+"clicks": 16,
+"purchases": 1
+},
+{
+"date": "2017-08-26",
+"spend": 33.76,
+"impressions": 109945,
+"clicks": 26,
+"purchases": 1
+},
+{
+"date": "2017-08-27",
+"spend": 50.37,
+"impressions": 128247,
+"clicks": 31,
+"purchases": 0
+},
+{
+"date": "2017-08-29",
+"spend": 5.39,
+"impressions": 11165,
+"clicks": 4,
+"purchases": 0
+}
+]
+},
+{
+"id": "936 age 45-49 F",
+"level": "adset",
+"parent": "936",
+"status": "ACTIVE",
+"daily_budget": 440.61,
+"days": [
+{
+"date": "2017-08-18",
+"spend": 199.8,
+"impressions": 437689,
+"clicks": 142,
+"purchases": 4
+},
+{
+"date": "2017-08-19",
+"spend": 20.18,
+"impressions": 47464,
+"clicks": 15,
+"purchases": 1
+},
+{
+"date": "2017-08-20",
+"spend": 272.48,
+"impressions": 738028,
+"clicks": 190,
+"purchases": 3
+},
+{
+"date": "2017-08-21",
+"spend": 257.1,
+"impressions": 563071,
+"clicks": 175,
+"purchases": 6
+},
+{
+"date": "2017-08-22",
+"spend": 104.18,
+"impressions": 215288,
+"clicks": 72,
+"purchases": 2
+},
+{
+"date": "2017-08-23",
+"spend": 40.03,
+"impressions": 119068,
+"clicks": 26,
+"purchases": 2
+},
+{
+"date": "2017-08-24",
+"spend": 6.91,
+"impressions": 21410,
+"clicks": 5,
+"purchases": 0
+},
+{
+"date": "2017-08-25",
+"spend": 64.89,
+"impressions": 144969,
+"clicks": 42,
+"purchases": 3
+},
+{
+"date": "2017-08-26",
+"spend": 431.97,
+"impressions": 1062208,
+"clicks": 269,
+"purchases": 1
+},
+{
+"date": "2017-08-27",
+"spend": 33.88,
+"impressions": 103821,
+"clicks": 25,
+"purchases": 0
+},
+{
+"date": "2017-08-29",
+"spend": 1.51,
+"impressions": 2077,
+"clicks": 1,
+"purchases": 1
+}
+]
+},
+{
+"id": "1178 age 30-34 M",
+"level": "adset",
+"parent": "1178",
+"status": "ACTIVE",
+"daily_budget": 1476.71,
+"days": [
+{
+"date": "2017-08-19",
+"spend": 407.7,
+"impressions": 1684730,
+"clicks": 231,
+"purchases": 9
+},
+{
+"date": "2017-08-20",
+"spend": 386.39,
+"impressions": 1795937,
+"clicks": 217,
+"purchases": 7
+},
+{
+"date": "2017-08-21",
+"spend": 281.88,
+"impressions": 1378584,
+"clicks": 157,
+"purchases": 6
+},
+{
+"date": "2017-08-22",
+"spend": 684.27,
+"impressions": 3235201,
+"clicks": 395,
+"purchases": 20
+},
+{
+"date": "2017-08-23",
+"spend": 1447.75,
+"impressions": 6482064,
+"clicks": 838,
+"purchases": 47
+},
+{
+"date": "2017-08-24",
+"spend": 193.08,
+"impressions": 848141,
+"clicks": 114,
+"purchases": 5
+},
+{
+"date": "2017-08-25",
+"spend": 724.81,
+"impressions": 3678193,
+"clicks": 412,
+"purchases": 29
+},
+{
+"date": "2017-08-26",
+"spend": 1072.49,
+"impressions": 4843940,
+"clicks": 617,
+"purchases": 36
+},
+{
+"date": "2017-08-27",
+"spend": 233.44,
+"impressions": 990112,
+"clicks": 130,
+"purchases": 6
+},
+{
+"date": "2017-08-28",
+"spend": 757.64,
+"impressions": 3781913,
+"clicks": 418,
+"purchases": 33
+},
+{
+"date": "2017-08-29",
+"spend": 878.54,
+"impressions": 4349621,
+"clicks": 464,
+"purchases": 27
+},
+{
+"date": "2017-08-30",
+"spend": 158.46,
+"impressions": 696536,
+"clicks": 97,
+"purchases": 4
+}
+]
+},
+{
+"id": "1178 age 35-39 M",
+"level": "adset",
+"parent": "1178",
+"status": "ACTIVE",
+"daily_budget": 1266.67,
+"days": [
+{
+"date": "2017-08-20",
+"spend": 235.09,
+"impressions": 843893,
+"clicks": 127,
+"purchases": 6
+},
+{
+"date": "2017-08-21",
+"spend": 70.41,
+"impressions": 233404,
+"clicks": 43,
+"purchases": 1
+},
+{
+"date": "2017-08-23",
+"spend": 1241.83,
+"impressions": 5375847,
+"clicks": 714,
+"purchases": 33
+},
+{
+"date": "2017-08-24",
+"spend": 407.95,
+"impressions": 1707807,
+"clicks": 229,
+"purchases": 9
+},
+{
+"date": "2017-08-27",
+"spend": 278.41,
+"impressions": 1039034,
+"clicks": 163,
+"purchases": 4
+},
+{
+"date": "2017-08-28",
+"spend": 541.71,
+"impressions": 2094792,
+"clicks": 308,
+"purchases": 9
+},
+{
+"date": "2017-08-29",
+"spend": 890.72,
+"impressions": 3702928,
+"clicks": 513,
+"purchases": 14
+},
+{
+"date": "2017-08-30",
+"spend": 1072.33,
+"impressions": 3974921,
+"clicks": 616,
+"purchases": 13
+}
+]
+},
+{
+"id": "1178 age 40-44 M",
+"level": "adset",
+"parent": "1178",
+"status": "ACTIVE",
+"daily_budget": 1355.36,
+"days": [
+{
+"date": "2017-08-18",
+"spend": 212.92,
+"impressions": 809605,
+"clicks": 130,
+"purchases": 3
+},
+{
+"date": "2017-08-19",
+"spend": 852.51,
+"impressions": 3178602,
+"clicks": 559,
+"purchases": 7
+},
+{
+"date": "2017-08-20",
+"spend": 367.82,
+"impressions": 1242921,
+"clicks": 235,
+"purchases": 6
+},
+{
+"date": "2017-08-21",
+"spend": 355.21,
+"impressions": 1191889,
+"clicks": 213,
+"purchases": 8
+},
+{
+"date": "2017-08-24",
+"spend": 753.18,
+"impressions": 2639812,
+"clicks": 436,
+"purchases": 8
+},
+{
+"date": "2017-08-25",
+"spend": 1328.78,
+"impressions": 5553186,
+"clicks": 762,
+"purchases": 21
+}
+]
+},
+{
+"id": "1178 age 45-49 M",
+"level": "adset",
+"parent": "1178",
+"status": "ACTIVE",
+"daily_budget": 383.7,
+"days": [
+{
+"date": "2017-08-20",
+"spend": 376.18,
+"impressions": 1371328,
+"clicks": 218,
+"purchases": 4
+},
+{
+"date": "2017-08-26",
+"spend": 365.66,
+"impressions": 1177535,
+"clicks": 221,
+"purchases": 3
+}
+]
+}
+]
+}

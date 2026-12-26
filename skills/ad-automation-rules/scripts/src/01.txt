@@ -1,0 +1,205 @@
+## DATA | Data: can we trust it today
+*A|1 or more data gaps yesterday: do not make financial decisions|gaps(1) >= 1|BLOCK all|A data gap looks like zero purchases and triggers false pauses
+*ACS|1 or more data gaps in the last 7 days: do not raise budgets|gaps(7) >= 1|BLOCK raise|
++ACS|More than 2 data gaps in 28 days: do not trust long windows|gaps(28) > {MAX_GAPS:2}|ALERT yellow long windows are incomplete|
+*A|Yesterday is not yet closed in ad account timezone|hrs(account_day_closed_at) < {CLOSE_LAG_H:3}|BLOCK all|Decisions before a closed day underreport purchases
+A|Last data export is older than 26 hours|hrs(last_sync_at) > {MAX_SYNC_H:26}|BLOCK all|
++A|Data export is 8 to 26 hours late: warn only|hrs(last_sync_at) > {WARN_SYNC_H:8} and hrs(last_sync_at) <= {MAX_SYNC_H:26}|ALERT yellow data export is late|
+*A|Spend discrepancy between sources is over 3% yesterday|abs(chg(spend2(1), spend(1))) > {SPEND_TOL:0.03}|BLOCK raise|
++A|Spend discrepancy is over 15% yesterday: stop all decisions|abs(chg(spend2(1), spend(1))) > {SPEND_HARD_TOL:0.15}|BLOCK all|
+A|Spend discrepancy between sources over 7 days is over 3 percent: find the root cause|abs(chg(spend2(7), spend(7))) > {SPEND_TOL:0.03}|TASK check currency, timezone and campaign list|
+A|Campaign spend sum differs from ad account spend by over 1%|abs(children_spend_yday / spend(1) - 1) > {SUM_TOL:0.01}|ALERT yellow some campaigns are missing from the data export|
++C|Ad set spend sum differs from campaign spend by over 1%|abs(children_spend_yday / spend(1) - 1) > {SUM_TOL:0.01}|ALERT yellow some ad sets are missing from the data export|Deleted ad sets often drop out of the data export
+A|Ad account currency differs from target cost currency and no FX applied|account_currency != target_currency and not fx_applied|BLOCK all|CPA in pesos versus target cost in dollars will pause everything
+A|Exchange rate is older than 7 days|hrs(fx_updated_at) > {FX_MAX_H:168}|ALERT yellow update exchange rate|
+A|Exchange rate changed by more than 3% over the week|abs(chg(fx_rate, fx_rate_prev_week)) > {FX_MOVE:0.03}|TASK recalculate target costs in ad account currency|
+A|Ad account and warehouse timezones differ and shift is not applied|account_tz != warehouse_tz and not tz_shift_applied|BLOCK raise|
+CSD|Clicks are greater than impressions yesterday|clicks(1) > impressions(1)|BLOCK all|Physically impossible, meaning columns are mixed up
+CSD|Purchases exceed clicks with 10 or more purchases in 7 days|purchases(7) > clicks(7) and purchases(7) >= {MIN_N:10}|ALERT yellow check event and view-through window|
+CSD|Revenue is greater than zero but purchases are zero in 7 days|revenue(7) > 0 and purchases(7) == 0|ALERT yellow revenue event without purchase event|
+CSD|5 or more purchases but zero revenue in 7 days|purchases(7) >= {MIN_N:5} and revenue(7) == 0|ALERT red purchase event does not pass value|
+CSD|Spend is greater than zero but impressions are zero yesterday|spend(1) > 0 and impressions(1) == 0|BLOCK all|
+A|Average order value changed by more than 50% over the week|abs(chg(aov(7), aov(28,7))) > {AOV_MOVE:0.5}|ALERT yellow check value, currency and test payments|
+A|Spend is identical for two days and over 100|spend(1) == spend(1,1) and spend(1) > {MIN_SPEND:100}|ALERT yellow looks like a copy of yesterday|
+A|Data export rows dropped by more than 50%|rows_loaded < {ROWS_SHARE:0.5} * rows_loaded_prev|BLOCK all|
++A|Data export rows more than doubled: possible duplicates|rows_loaded > {ROWS_MULT:2} * rows_loaded_prev|BLOCK raise|
+A|Duplicate keys found in data export|duplicate_keys > 0|BLOCK all|Duplicates inflate spend and purchases
+A|Orphan objects found|orphan_objects > 0|ALERT yellow objects without campaign or ad set|
+A|Spend share without product or country tags is over 5 percent|untagged_spend_share > {UNTAGGED:0.05}|TASK fix names or parsing rule|
+A|Unparsed campaign names found|unparsed_names > 0|TASK rename or update template|One name parser for all reports, template version is stored next to the result
+A|Parser mismatch found between reports|parser_mismatch > 0|ALERT yellow consolidate to a single parsing function|
+A|Maturity days used is less than MATURE: do not judge by recent ROAS|maturity_days_used < MATURE|BLOCK all|Window maturity became a global MATURE parameter
+A|Restated purchases changed by more than 5% over 7 days|abs(chg(purchases_restated_7d, purchases_first_seen_7d)) > {RESTATE:0.05}|TASK increase MATURE and recalculate target costs|
+A|Modeled conversions share is over 40%|modeled_share > {MODELED_MAX:0.4}|ALERT yellow decide based on the second source|
+A|Attribution setting changed|attribution_setting != attribution_setting_prev|BLOCK all|Numbers before and after window change are not comparable
+CSD|Attribution setting differs from ad account attribution setting|attribution_setting != account_attribution_setting|ALERT yellow compare only within the same window|
+A|Source connected less than 14 days ago|days_since_source_connected < {SOURCE_AGE:14}|BLOCK raise|
+A|Purchase discrepancy between sources is over 30% in 7 days|abs(chg(purchases2(7), purchases(7))) > {SRC_TOL:0.3}|ALERT yellow select main source before changing budgets|
++A|Source discrepancy ratio changed by more than 20% over the week|abs(r("purchases2","purchases",7) / r("purchases2","purchases",28,7) - 1) > {SRC_JUMP:0.2}|ALERT red tracking changed, not demand|
+A|Target costs edited manually by unknown author|targets_edited_by_unknown|BLOCK raise|
+A|Target costs not updated for more than 30 days|hrs(targets_updated_at) > {TARGET_AGE_H:720}|TASK recalculate target costs|
+A|Target cost is greater than average order value and not a subscription model|TCPA > aov(28) and not subscription_model|ALERT yellow check target cost|
+A|Future dates found in data|future_rows > 0|BLOCK all|
+A|Row has negative spend|negative_spend_rows > 0|BLOCK all|
+A|Source schema is missing a column|missing_columns > 0|BLOCK all|
+A|Active ad account has more zero spend days than before|zero_spend_days_7d > zero_spend_days_prev_7d + {ZERO_JUMP:1}|ALERT yellow check data export and billing|
+
+## TRACK | Tracking and funnel: where it broke
+*A|Spend is active but zero results yesterday at normal volume|spend(1) > {MIN_K:3} * TCPA and results(1) == 0 and results(7,1) >= {BASE_N:14}|BLOCK kill,cut|check event first, then blame ads
++A|Zero results for two consecutive days|spend(2) > {MIN_K2:5} * TCPA and results(2) == 0 and results(7,2) >= {BASE_N:14}|ALERT red check purchase event now|
+*A|Click to landing page view ratio dropped by 30%|chg(r("lpv","clicks",1), r("lpv","clicks",7,1)) < -{DROP:0.3} and clicks(1) >= {MIN_CLICKS:200}|ALERT red check page speed and link|
+A|Click to install ratio dropped by 30%|chg(r("installs","clicks",1), r("installs","clicks",7,1)) < -{DROP:0.3} and clicks(1) >= {MIN_CLICKS:200}|ALERT red check app store page and deeplink|
++A|Install to signup ratio dropped by 25%|chg(r("signups","installs",1), r("signups","installs",7,1)) < -{DROP:0.25} and installs(1) >= {MIN_N:100}|ALERT red check login and new build|
++A|Signup to trial ratio dropped by 25%|chg(r("trials","signups",1), r("trials","signups",7,1)) < -{DROP:0.25} and signups(1) >= {MIN_N:100}|ALERT red check payment screen|
++A|Trial to purchase ratio dropped by 20%|chg(r("purchases","trials",7,MATURE), r("purchases","trials",28,7+MATURE)) < -{DROP:0.2} and trials(7,MATURE) >= {MIN_N:100}|ALERT red check charges and reminders|
++A|Landing page view to add to cart ratio dropped by 30%|chg(r("atc","lpv",1), r("atc","lpv",7,1)) < -{DROP:0.3} and lpv(1) >= {MIN_N:300}|ALERT red check button and product availability|
++A|Add to cart to checkout ratio dropped by 25%|chg(r("checkouts","atc",1), r("checkouts","atc",7,1)) < -{DROP:0.25} and atc(1) >= {MIN_N:80}|ALERT red check shipping and coupons|
++A|Checkout to purchase ratio dropped by 20%|chg(r("purchases","checkouts",1), r("purchases","checkouts",7,1)) < -{DROP:0.2} and checkouts(1) >= {MIN_N:80}|ALERT red check payment system|
++A|Click to lead ratio dropped by 30%|chg(r("leads","clicks",1), r("leads","clicks",7,1)) < -{DROP:0.3} and clicks(1) >= {MIN_CLICKS:200}|ALERT red check form|
+A|Click to landing page view ratio is below 60% all week|r("lpv","clicks",7) < {LPV_MIN:0.6} and clicks(7) >= {MIN_CLICKS:1000}|TASK speed up page and check pixel|
+CS|Ad set loses more visitors than peers|r("lpv","clicks",7) < {REL:0.6} * peer_med("lpv",7) / peer_med("clicks",7) and clicks(7) >= {MIN_CLICKS:300}|ALERT yellow check link and ad set placements|
+A|Click to purchase conversion rate doubled in a day|chg(cvr(1), cvr(7,1)) > {JUMP:1.0} and results(1) >= {MIN_N:20}|ALERT yellow possible double counting of purchases|
+A|Ad account purchases are over 1.8 times server purchases|r("purchases","purchases2",7) > {DOUBLE:1.8} and purchases2(7) >= {MIN_N:20}|ALERT red check pixel and server deduplication|
+A|Matched server events are below 90% of sent events|r("events_matched","events_sent",1) < {MATCH_MIN:0.9} and events_sent(1) >= {MIN_N:100}|ALERT red some events were not accepted|
+A|Event match quality dropped below 6|event_match_quality < {EMQ_MIN:6}|TASK send hashed email, phone, and external id|
++A|Event match quality dropped by 1 point in a week|event_match_quality < event_match_quality_prev - {EMQ_DROP:1}|ALERT yellow find which field stopped arriving|
+A|Over 2% of events lack a deduplication key|events_without_id_share > {NOID_MAX:0.02}|TASK send event_id in both channels|
+A|Purchase event arrives with a delay of over 60 minutes|event_delay_p90_min > {DELAY_MAX:60}|ALERT yellow early intraday decisions are underestimated|
+A|Server event channel has been silent for over 2 hours|hrs(last_server_event_at) > {SILENT_H:2} and results_today > 0|ALERT red|
+A|Pixel has been silent for over 2 hours with active spend|hrs(last_pixel_event_at) > {SILENT_H:2} and spend_today > 0|ALERT red|
+A|Unknown event share exceeds 10%|unknown_event_share > {UNKNOWN:0.1}|TASK verify event schema|
+A|Campaign optimization event does not match report target|optimization_event != report_event|ALERT yellow algorithm learns on wrong data|
+S|Ad set optimizes for an event with under 10 weekly results|results(7) < {MIN_WEEK:10} and age() >= 7 and spend(7) > {K:5} * TCPA|TASK choose an event higher in the funnel|
+S|Upper funnel event is cheap but users do not reach purchase|r("trials","installs",7) > {UP_OK:1.3} * peer_med("trials",7) / peer_med("installs",7) and results(7) == 0 and spend(7) > {K:3} * TCPA|ALERT yellow optimization for an empty event|
+D|Ad has no UTM tags|not has_utm|TASK add tags|
+D|Tags point to a different campaign|utm_campaign != campaign_name_expected|TASK fix tags|
+D|Ad link returns an error|link_http_status >= 400|PAUSE! link is broken|only reason to pause immediately without a data window
+D|Link redirects more than 2 times|link_redirects > {MAX_REDIRECTS:2}|TASK remove extra redirects|
+D|Landing page loads longer than 4 seconds|landing_lcp_s > {LCP_MAX:4}|TASK speed up page|
+D|Landing page language does not match ad language|landing_lang != ad_lang|ALERT yellow|
+D|Ad price does not match landing page price|ad_price != landing_price|PAUSE! ad price is incorrect|
+D|Ad product is out of stock|stock_left == 0|PAUSE! out of stock|
++D|Product stock will last less than 3 days|stock_left < {STOCK_DAYS:3} * results(7) / 7|BLOCK raise|
+A|App store shows an old build|store_version != expected_store_version|ALERT yellow|
+A|App rating dropped below 4.0|store_rating < {RATING_MIN:4.0}|ALERT yellow app store page conversion will drop|
+A|App crash rate is above 2%|crash_rate > {CRASH_MAX:0.02}|BLOCK raise|do not drive traffic to a broken build
+A|Payment fail rate is above 15%|payment_fail_rate > {PAYFAIL_MAX:0.15}|ALERT red|
++A|Payment fail rate rose 1.5x|payment_fail_rate > {JUMP:1.5} * payment_fail_rate_prev|ALERT red|
+A|Tracking consent rate dropped by over 20%|chg(consent_rate, consent_rate_prev) < -{DROP:0.2}|ALERT yellow signal will weaken|
+A|Attributed install share dropped by over 25%|chg(attributed_share, attributed_share_prev) < -{DROP:0.25}|ALERT red check install tracker|
+A|Tracker and ad account installs differ by over 25%|abs(chg(installs2(7), installs(7))) > {TOL:0.25} and installs(7) >= {MIN_N:100}|ALERT yellow|
+A|Trials from two sources differ by over 20%|abs(chg(trials2(7), trials(7))) > {TOL:0.2} and trials(7) >= {MIN_N:50}|ALERT yellow|
+A|Revenue from two sources differs by over 15%|abs(chg(revenue2(28), revenue(28))) > {TOL:0.15}|TASK verify fees, taxes and refunds|
+
+## ACCT | Ad account, billing and access
+*A|Ad account is not active|account_status not in ("ACTIVE","IN_GRACE_PERIOD")|ALERT red open support and check billing|
+A|Ad account is in grace period|account_status == "IN_GRACE_PERIOD"|ALERT red pay before pause|
+*A|Balance will last less than 2 days|balance_left < {RUNWAY_DAYS:2} * spend(3) / 3|ALERT red top up balance|Runway is based on 3 day spend pace, not planned budget
++A|Balance will last less than 5 days|balance_left < {RUNWAY_DAYS:5} * spend(3) / 3|ALERT yellow plan top up|
+A|Credit line is over 85% used|credit_used / credit_limit > {CREDIT_MAX:0.85}|BLOCK raise|
+A|Next billing charge is less than a day of spend away|billing_threshold_left < spend(1)|ALERT yellow possible pause during charge|
+A|Last charge failed|last_charge_status == "FAILED"|ALERT red|
+A|Card expires in 30 days|until(card_expires) <= {CARD_DAYS:30}|TASK update card|
+A|No backup payment method|payment_methods < 2|TASK add backup|
+A|Ad account spend cap is less than 2 days away|(spend_cap - amount_spent) < {DAYS:2} * spend(3) / 3|ALERT red raise limit|Ad account will pause entirely and silently
+A|Daily spend limit prevents growth|daily_spend_limit < {K:1.1} * spend(1)|BLOCK raise|
++A|Daily spend limit grew 1.5x: revisit postponed raises|daily_spend_limit > {K:1.5} * daily_spend_limit_prev|TASK review delayed raises|
+A|Access token expires in 7 days|until(token_expires) <= {TOKEN_DAYS:7}|TASK update token|
++A|Token is invalid|token_valid == False|BLOCK all|
+A|Token lost ads management scope|"ads_management" not in token_scopes|ALERT red|
+A|Token belongs to a user instead of a system user|token_owner_type == "USER"|TASK switch to system user|If the person leaves, automation will stop
+A|Admin has been inactive for 90 days|admin_inactive_days > {INACTIVE:90}|TASK remove access|
+A|New admin added in the last 24 hours|new_admins_24h > 0|ALERT red confirm it is an authorized person|
+A|Login from a new country|new_login_country|ALERT red change password and check roles|
+A|Only one admin exists|admins_count < 2|TASK add a second one|
+A|Admin lacks two-factor authentication|admins_without_2fa > 0|TASK enable it|
+A|Business is not verified|not business_verified|TASK complete verification|
+A|Domain is not verified|not domain_verified|TASK verify domain|
+A|Page is disconnected from ad account|not page_connected|ALERT red|
+A|Page quality is low or at risk|page_quality in ("LOW","AT_RISK")|ALERT yellow|
+A|Page feedback score is below 2|page_feedback_score < {FEEDBACK_MIN:2}|BLOCK raise|Low score makes impressions more expensive
+A|Running ads are over 85% of page limit|ads_running / ads_limit > {ADS_SHARE:0.85}|TASK remove ads with no spend|
+A|Spend tripled in a day on a young ad account|account_age_days < {YOUNG:60} and spend(1) > {JUMP:3} * spend(7,1) / 7|ALERT yellow sharp growth increases review risk|
+A|Ad account share in business spend is over 80%|business_spend_share > {CONC:0.8}|TASK prepare a backup ad account according to platform rules|
+A|Invoice differs from billed spend by over 2%|abs(invoice_amount / billed_spend - 1) > {INV_TOL:0.02}|TASK verify invoice|
+A|Tax info is incomplete|not tax_info_complete|TASK fill in|
+A|Payment method changed in the last 24 hours|hrs(payment_changed_at) < {H:24}|BLOCK raise|
+
+## MOD | Moderation and disapprovals
+*D|Ad is disapproved|effective_status == "DISAPPROVED"|TASK read reason, fix or appeal|
++D|Disapproved ad held over 30% of ad set spend|effective_status == "DISAPPROVED" and share(7) > {LEADER:0.3}|ALERT red urgently set a replacement|
+D|Ad is pending review for over 24 hours|effective_status == "PENDING_REVIEW" and hrs(submitted_at) > {H:24}|TASK request review|
+A|Over 10% of ads rejected in 7 days with at least 10 submitted|rejected_7d / submitted_7d > {REJ_MAX:0.1} and submitted_7d >= {MIN_N:10}|BLOCK launch|a series of rejections threatens the entire ad account
++A|Over 25% of ads rejected in 7 days with at least 10 submitted|rejected_7d / submitted_7d > {REJ_HARD:0.25} and submitted_7d >= {MIN_N:10}|ALERT red stop uploading and review the rule|
+K|Creative rejected 2 or more times|rejections_count >= {MAX_REJ:2}|MARK blocked do not upload again|
+K|Similar creative was already rejected|similar_rejected|TASK check before upload|
+A|Same rejection reason 3 or more times in 7 days|top_reject_reason_count_7d >= {N:3}|TASK add reason to pre-upload check|
+D|Ad disapproved after getting impressions|effective_status == "DISAPPROVED" and impressions(1) > 0|ALERT yellow check if the page has changed|
+D|Ad approved after appeal and paused by rule|appeal_status == "APPROVED" and status == "PAUSED" and paused_by == "rule"|RESUME|
+D|Appeal is pending for over 72 hours|appeal_status == "PENDING" and hrs(appealed_at) > {H:72}|TASK contact support|
+D|Text contains banned claims|banned_claims_found > 0|BLOCK launch|
+D|Special category required but not set|special_category_required and not special_category_set|BLOCK launch|
+D|Unclear rights for brand or face in image|rights_unclear|BLOCK launch|
+D|Product minimum age is higher than audience minimum age|product_min_age > audience_min_age|PAUSE! incorrect age|
+D|Political topic without authorization|political_topic and not political_authorized|BLOCK launch|
+D|Disclosure required but not set|disclosure_required and not disclosure_set|BLOCK launch|
+D|AI generated content requires a label but it is not set|ai_generated and ai_label_required and not ai_label_set|BLOCK launch|
+A|Ad set is limited by policy|limited_by_policy_count > 0|ALERT yellow|
+
+## LOCK | Manual edits, pauses and external changes
+*ACSD|Manual lock is active|manual_lock|BLOCK all|human overrides rule; lock also applies to nested objects
+ACSD|Manual lock has been on for over 14 days|manual_lock and hrs(manual_lock_at) > {LOCK_H:336}|TASK confirm or remove lock|
+*CS|Human changed budget less than 24 hours ago|last_change_by == "human" and hrs(last_change_at) < {H:24}|BLOCK edit|
+CS|Other bot changed bid or budget less than 72 hours ago|last_change_by == "other_bot" and hrs(last_change_at) < {H:72}|BLOCK raise|mixed effect of two levers cannot be measured
+*CS|Less than 72 hours since last budget raise|hrs(last_budget_up_at) < {H:72}|BLOCK raise|pause is set in hours, not in runs
+*CS|Less than 72 hours since last budget cut: too early for a second cut|hrs(last_budget_down_at) < {H:72}|BLOCK cut|
+CS|Budget was cut less than 96 hours ago, after the last raise: do not reverse direction yet|hrs(last_budget_down_at) < {H:96} and hrs(last_budget_down_at) < hrs(last_budget_up_at)|BLOCK raise|separate protection against whipsawing
+CS|Budget changed more than 3 times in 7 days|budget_changes_7d > {MAX_CHANGES:3}|BLOCK edit|frequent edits prevent finishing the learning phase
+S|Ad set is learning and changed less than 7 days ago: do not touch|learning_status == "LEARNING" and hrs(last_change_at) < {H:168}|BLOCK edit|stops marked with "!" apply here too
+S|Learning is limited and age is 14 or more days|learning_status == "LIMITED" and age() >= {DAYS:14}|TASK merge ad sets, raise event or budget|
+S|Learning succeeded less than 48 hours ago|learning_status == "SUCCESS" and hrs(learning_finished_at) < {H:48}|BLOCK edit|
+CS|Less than 48 hours since last significant edit|hrs(last_significant_edit_at) < {H:48}|BLOCK raise|the day after the edit is not used in decisions
+CSD|Object paused by human: do not resume|status == "PAUSED" and paused_by == "human"|BLOCK raise|
++CSD|Object paused by unknown: do not resume|status == "PAUSED" and paused_by == "unknown"|BLOCK raise|unknown is treated as human
+CSD|A person resumed it less than 7 days ago|resumed_by == "human" and hrs(resumed_at) < {H:168}|BLOCK kill|repeated pausing argues with the human
+CSD|Rule overridden 3 or more times in 30 days|overrides_30d >= {N:3}|TASK review rule threshold|
+C|Experiment is running|experiment_running|BLOCK edit|
+G|Raises in the segment are paused until date|until(raise_pause_until) >= 0|BLOCK raise|pause is removed automatically after the date
+A|Kill switch is active|kill_switch|BLOCK all|
+A|Website or app release is today|release_today|BLOCK raise,launch|
+A|Review mode is set to always|review_mode == "always"|BLOCK all|
+CSD|Name contains no touch tag|no_touch_tag|BLOCK all|
+CS|More than 1 writer for the object|writers_count > 1|ALERT yellow keep one budget owner|
+CSD|Object changed after proposal was made|hrs(last_change_at) < hrs(proposal_made_at)|BLOCK all recalculate|Check before saving
+CS|Budget was already changed today|budget_changes_today >= 1|BLOCK raise|
+CSD|Paused by human without a reason|paused_by == "human" and not pause_reason_set|TASK ask for reason|
+CSD|Human pauses profitable object with enough spend|human_pause_requested and roas(7,MATURE) >= {K:0.9} * TROAS and spend(7,MATURE) >= {MIN_K:5} * TCPA|TASK show numbers and ask for reason|Minimum spend is tied to target cost, not dollar amount
+
+## SEAS | Auction, season and calendar
+*A|CPM jumped over 30% while CVR is stable: blame the auction, not the ad set|chg(cpm(1), med("cpm",14,1)) > {CPM_JUMP:0.3} and abs(chg(cvr(1), cvr(14,1))) < {CVR_TOL:0.15}|BLOCK kill|Compared to 14-day median instead of yesterday
+S|Ad set CPM jumped over 30% while account CPM is stable|chg(cpm(3), cpm(14,3)) > {CPM_JUMP:0.3} and chg(up("account","cpm",3), up("account","cpm",14,3)) < {MARKET_MAX:0.1}|TASK check audience, quality and overlap|
+A|CVR dropped over 25% while CPM is stable|chg(cvr(3), cvr(14,3)) < -{DROP:0.25} and abs(chg(cpm(3), cpm(14,3))) < {TOL:0.1}|ALERT red look on website or in product, not in ads|
+A|Today is a scheduled sale day|sale_day|BLOCK kill|
+A|14 days or less until sale and creatives are not ready|until(next_sale_date) <= {DAYS:14} and until(next_sale_date) > 0 and not sale_creatives_ready|TASK prepare creatives and pages|
+A|Exactly 3 days until sale|until(next_sale_date) == {DAYS:3}|ALERT yellow do not change budget significantly after this|
+A|1 day after sale ended and budgets were raised|until(sale_end) == -1 and budgets_raised_for_sale|TASK return to pre-sale level|
+A|Within 7 days after sale ended|until(sale_end) < 0 and until(sale_end) >= -{DAYS:7}|BLOCK raise|
+*CS|Expensive weekday repeats within expected index|weekday_cpa_index > {IDX:1.15} and cpa(1) <= {TOL:1.1} * weekday_cpa_index * cpa(28,1)|BLOCK cut|Yesterday cost is divided by usual index of this weekday
+CS|Cheap weekday repeats but 7-day CPA is above target cost|weekday_cpa_index < {IDX:0.87} and cpa(7) > TCPA|BLOCK raise|
+A|Seasonal freeze on raises|season_freeze|BLOCK raise|
++A|Seasonal freeze allows raises only for proven objects|season_freeze and proven_only_mode|ALERT yellow raises only with lower bound at target cost|
+CS|CPA is over 15% above break-even during seasonal freeze|season_freeze and cpa(3) > {K:1.15} * BE_CPA and results(3) >= {MIN_N:5}|DOWN 15|
++CS|CPA is below break-even after seasonal cut|season_cut_active and cpa(3) <= BE_CPA and results(3) >= {MIN_N:5}|UP 15 return part of the cut|Return goes in steps and only up to previous budget
+A|Holiday in country with over 20% of spend|holiday_country_share > {SHARE:0.2}|BLOCK cut|
+A|CPM jumped over 20% during big event|big_event_active and chg(cpm(3), cpm(28,3)) > {JUMP:0.2}|BLOCK kill|
+A|First day of the month: limits and reports are reset|day_of_month <= 1|TASK check limits, target costs and spend plan|
+A|CPM jumped over 15% within 10 days of quarter end|days_to_quarter_end <= {DAYS:10} and chg(cpm(7), cpm(28,7)) > {JUMP:0.15}|ALERT yellow|
+A|CPM dropped over 20% in January for good object|month == 1 and chg(cpm(7), cpm(28,7)) < -{DROP:0.2} and sure_good(7)|TASK speed up tests while impressions are cheap|
+A|CVR jumped over 15% during payday window|payday_window and chg(cvr(3), cvr(28,3)) > {JUMP:0.15}|TASK shift part of monthly budget to these days|
+G|Weather index is over 1.2 for sensitive object|weather_index > {IDX:1.2} and weather_sensitive|TASK temporarily raise region share|
+A|Anomaly day|anomaly_day|MARK exclude do not include day in database|
+S|CPM and CTR both dropped over 20%|chg(cpm(7), cpm(14,7)) < -{DROP:0.2} and chg(ctr(7), ctr(14,7)) < -{DROP:0.2}|ALERT yellow impressions shifted to cheap placements|
+A|CPM is growing for 4 consecutive weeks|cpm(7) > cpm(7,7) and cpm(7,7) > cpm(7,14) and cpm(7,14) > cpm(7,21)|TASK review target costs and channel share|
+A|CPA jumped over 15% and CPM explains at least 80% of it|chg(cpa(7), cpa(14,7)) > {MIN:0.15} and chg(cpm(7), cpm(14,7)) >= {PART:0.8} * chg(cpa(7), cpa(14,7))|ALERT yellow reason is in auction|
++A|CPA jumped over 15% mostly due to CTR drop|chg(cpa(7), cpa(14,7)) > {MIN:0.15} and -chg(ctr(7), ctr(14,7)) >= {PART:0.8} * chg(cpa(7), cpa(14,7)) / (1 + chg(cpa(7), cpa(14,7)))|TASK update creatives|
++A|CPA jumped over 15% mostly due to CVR drop|chg(cpa(7), cpa(14,7)) > {MIN:0.15} and -chg(cvr(7), cvr(14,7)) >= {PART:0.8} * chg(cpa(7), cpa(14,7)) / (1 + chg(cpa(7), cpa(14,7)))|TASK check page, price and offer|

@@ -1,0 +1,12 @@
+## SHOP | Catalog and ecommerce
+A|Product set size is under 4: impressions repeat|product_set_size < {MIN:4}|TASK expand set|
+C|New products have had no impressions for 7 days|new_products_without_impressions > 0|TASK separate set for new products|
+## LEAD | Leads and sales team deals
+C|28-day CPL is over 1.3x account CPL but cost per deal is 80% or less of target|spend(28) / leads(28) > {K:1.3} * account_cpl and won_deals_28d >= {MIN_N:5} and spend(28) / won_deals_28d <= {D:0.8} * target_cost_per_deal|UP 15|
+A|Lost reason filled share is under 80%|lost_reason_filled_share < {MIN:0.8}|TASK make field mandatory|
+## RELAUNCH | Relaunches and copies
+S|Clone is live and clone metrics are merged|clone_live and clone_metrics_merged|TASK split report|
+S|Moved to scale less than 7 days ago do not pause original|moved_to_scale and hrs(moved_at) < {H:168}|BLOCK kill|copy might not repeat the result
+## AUD | Audiences and placements
+S|Ad set has 1 or more siblings with same targeting|same_targeting_siblings >= 1|TASK merge|
+S|Multilingual geo and locale is not set|multilingual_geo and locale_set == False|TASK set language|

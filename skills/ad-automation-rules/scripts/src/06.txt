@@ -1,0 +1,175 @@
+## REPORT | Reports and digests
+*A|Morning digest: what changed and what to decide|hour >= {H:9} and daily_report_sent == False|REPORT spend, results, cost, ROAS, 3 decisions|
+A|Digest without decisions is useless|daily_report_decisions == 0 and proposals_open > 0|TASK move proposals to the top|
+A|Weekly report: plan and actual|weekday == 0 and weekly_report_sent == False|REPORT|
+A|Monthly total: reconcile with account balance|day_of_month == {DAY:5} and month_close_done == False|TASK reconcile ad account, tracker, and bank|
+A|Report mixes matured and fresh days|report_mixes_maturity|TASK mark immature days|
+A|ROAS in report lacks window and source|roas_label_complete == False|TASK label: window, source, before or after fees|
+A|Average without volume is misleading|report_shows_n == False|TASK show number of results next to cost|
+C|Comparing weeks with different number of days|periods_equal == False|TASK align periods|
+A|Explain cost change by three reasons|abs(chg(cpa(7), cpa(7,7))) > {MIN:0.1}|REPORT contribution of impressions, clicks, and conversion|
+A|Show which campaigns shifted the total|abs(chg(roas(7), roas(7,7))) > {MIN:0.1}|REPORT mix change separately from quality change|
+A|Expected and actual cost of decisions for the week|decisions_7d >= {N:5}|REPORT what was promised and what happened|
+A|List what automation would have done but did not|held_actions > 0|REPORT reasons for rejection|
+A|Money saved by stops|stops_7d > 0|REPORT estimate: daily spend × days, with variance|
+A|Missed opportunities: winners without budget raise|missed_raises_7d > 0|REPORT|
+K|Best and worst creatives of the week|weekday == 0 and creative_report_sent == False|REPORT 5 of each, with cost and volume|
+K|What tests learned in a month|day_of_month == 1 and learnings_logged == False|TASK 3 takeaways and what we change|
+A|One-page executive report|exec_report_due|REPORT money, risk, decision|
+A|Number in report does not match source|report_check_diff > {TOL:0.01}|TASK do not send report|
+A|Report was late twice in a week|report_late_7d >= {N:2}|TASK move calculation earlier|
+A|Report not opened for a month|report_views_30d == 0|TASK delete report|
+A|Currencies in report are mixed|report_currencies > 1|TASK convert to one currency|
+A|End of month forecast|day_of_month >= {DAY:10}|REPORT spend and revenue forecast with lower and upper bounds|
+A|Month forecast is under 90% of month plan revenue|month_forecast < {K:0.9} * month_plan_revenue|ALERT yellow|
+C|Campaign card is incomplete: objective, owner, loss limit|campaign_card_complete == False|TASK fill out|
+A|Year over year data is available and month changed|yoy_available and month_changed|REPORT|
+A|Cohort report is due: day 0, 7 and 30|cohort_report_due|REPORT only closed cohorts|
+A|Monthly automation cost is over 5% of 28 day spend|automation_cost_month > {K:0.05} * spend(28)|TASK reduce costs for it|
+G|Weekly segment map: scale, hold, fix or stop|weekday == 0 and segment_map_sent == False|REPORT|
+A|Report links do not open the object in the ad account|report_links_ok == False|TASK add|
+A|Decision log is available for less than 90 days|decision_log_days < {DAYS:90}|TASK store longer|
+
+## WATCH | Watchdogs: make silent failures visible
+*X|Scheduled run did not start: last run began over 1.5 intervals ago|hrs(last_run_started_at) > {K:1.5} * run_interval_h|ALERT red|
+X|Run state is running and last run started over 2 hours ago|run_state == "running" and hrs(last_run_started_at) > {H:2}|ALERT red kill stuck run|
+*X|Run state is done and 0 entities checked|run_state == "done" and entities_checked == 0|ALERT red|successful code doing no work is more dangerous than an error
+X|Checked entities are under 50% of previous run|entities_checked < {K:0.5} * entities_checked_prev|ALERT red|
+X|Rule last fired over 60 days ago|rule_last_fired_days > {DAYS:60}|TASK check if condition is alive|
+X|Rule is silent for lack of data in over 50% of runs|rule_nodata_share > {MAX:0.5}|TASK connect required field|
+X|Run minutes are over twice the typical duration|run_minutes > {K:2} * run_minutes_typical|ALERT yellow|
+X|Concurrent runs are greater than 1|concurrent_runs > 1|BLOCK all|one write lock
+X|Consecutive failures are 3 or more|consecutive_failures >= {N:3}|ALERT red stop retries|
+X|Transient error: retry with increasing pause|error_type == "transient" and retry_count < {MAX:4}|RETRY in 1, 4, 16 minutes|
++X|Permanent error: do not retry|error_type == "permanent"|TASK fix the cause|
++X|Error type is auth, stop the whole run|error_type == "auth"|BLOCK all|
+X|Retry count is 4 or more and job is not done|retry_count >= {MAX:4} and job_done == False|ALERT red|
+X|Watchdog heartbeat is over 1 hour ago|hrs(watchdog_heartbeat_at) > {H:1}|ALERT red from external check|
+X|Free disk share is under 10%|disk_free_share < {MIN:0.1}|TASK clean up|
+X|Absolute clock skew is over 60 seconds|abs(clock_skew_s) > {S:60}|ALERT yellow|
+X|Last backup was over 48 hours ago|hrs(last_backup_at) > {H:48}|ALERT yellow|
++X|Backup restore not tested for a quarter|hrs(last_restore_test_at) > {H:2160}|TASK test|
+X|Certificate expires in 14 days or less|until(cert_expires) <= {DAYS:14}|TASK renew|
+X|Queue growth hours are 3 or more|queue_growth_hours >= {N:3}|ALERT yellow|
+X|Missed runs are 1 or more, catch up safely|missed_runs >= 1|TASK execute pauses, do not catch up on raises|
+X|Tests failed after code update|tests_failed > 0|BLOCK all revert to previous version|
+X|Today LLM cost is over 3 times typical cost|llm_cost_today > {K:3} * llm_cost_typical|ALERT yellow|
+
+## SAFE | Safe writing and API limits
+*X|API usage is over 75%|api_usage_pct > {MAX:75}|CONFIG slow down reading, keep writing pauses|
++X|API usage is over 95%|api_usage_pct > {MAX:95}|BLOCK edit|
+X|Rate limited|rate_limited|RETRY after pause from response|
+X|Budget edits in last hour are 3 or more|budget_edits_last_hour >= {MAX:3}|BLOCK edit|
+*X|Write is done and readback is not ok|write_done and readback_ok == False|ALERT red revert to previous value|
+X|Write timeout|write_timeout|RETRY read object first and only then write|blind retry doubles the raise
+X|This action has already been executed|action_key_seen|BLOCK edit|
+X|Expected value does not match current value|expected_value != current_value|BLOCK edit recalculate|
+X|Budget currency units are not checked|budget_currency_checked == False|BLOCK edit|Yen and won have no cents so multiplying by 100 inflates budget 100 times
+X|One budget change is over 2x or under 0.5x|(budget_change_ratio > {MAX:2} or budget_change_ratio < {MIN:0.5})|BLOCK edit confirm manually|
+X|Run plans over 50 writes|writes_planned > {MAX:50}|BLOCK all confirm manually|
+X|First write is done but canary is not ok|writes_done == 1 and canary_ok == False|BLOCK edit|One object first then the rest
+X|API version is switched off within 60 days|until(api_version_sunset) <= {DAYS:60}|TASK update version|
+X|API is 2 or more versions behind|api_versions_behind >= {N:2}|TASK update|Version is hardcoded in the source code
+X|API returned a deprecation warning|api_deprecation_warning|TASK|
+X|Batch write is partially successful|batch_partial|TASK verify each object|
+X|Secret is exposed in logs|secret_in_logs|ALERT red change key|
+X|Planned action is delete|planned_action == "DELETE"|BLOCK all|Deletion is irreversible and history will be lost
+X|Write has no reason or rule id|write_reason_set == False|BLOCK edit|
+X|Proposal is over 6 hours old|proposal_age_h > {H:6}|BLOCK edit recalculate|
+X|Pages read are less than expected|pages_read < pages_expected|BLOCK all|
+X|Async report status is not completed|async_report_status not in ("Job Completed",)|RETRY|
+X|Returned rows are 0 but previous rows were over 0|rows_returned == 0 and rows_returned_prev > 0|BLOCK all|Empty does not equal zero
+X|Write permission is wider than needed|write_scope_unused|TASK narrow down|
+X|Text in the data tries to give the model an instruction|instruction_in_data|BLOCK all|Texts and reviews are data not commands
+
+## HAND | Approvals, logs and rollback
+*X|Action is not logged|action_logged == False|BLOCK all|
+X|Log read is not ok|log_read_ok == False|BLOCK raise|
+X|Undo step is not known|undo_known == False|BLOCK all|
+X|Bad run is confirmed|bad_run_confirmed|TASK prepare reverse actions from run log|
+X|Proposal has waited for an answer over 24 hours|proposal_open and proposal_age_h > {H:24}|MARK expired|
+X|Over 50 target costs at risk with under 2 approvals|money_at_risk > {K:50} * TCPA and approvals < 2|BLOCK edit|
+X|Proposer approves their own change with over 20 target costs at risk|approver == proposer and money_at_risk > {K:20} * TCPA|BLOCK edit|
+X|Person rejected the same proposal under 7 days ago|rejected_before and hrs(rejected_at) < {H:168}|MARK mute|
+X|People changed the proposed size 5 or more times in 30 days|size_overrides_30d >= {N:5}|CONFIG use average manual step size|
+X|Unlogged changes are over 0|unlogged_changes > 0|TASK find author|
+X|Rollback also changed the budget: log it as a new action|rollback_done and rollback_logged == False|TASK|
+X|Budget before is not saved|budget_before_saved == False|BLOCK edit|
+X|Change was rolled back under 14 days ago|rollback_done and hrs(rollback_at) < {H:336}|BLOCK raise|
+X|Approval is over 6 hours old: prices may have moved|approved and hrs(approved_at) > {H:6}|RETRY recalculate before writing|
+X|Approver is away and backup approver is not set|approver_away and backup_approver_set == False|TASK|
+X|Bulk approval covers over 10 changes|bulk_approve_count > {MAX:10}|ALERT yellow show sum and worst case|
+
+## SELF | Rules that check the rules
+*X|Rule is live but under 14 days old|rule_age_days < {DAYS:14} and rule_mode == "live"|SHADOW|
+X|Rule has spent 14 days in shadow mode and fired 10 or more times|rule_mode == "shadow" and rule_age_days >= {DAYS:14} and shadow_fires >= {MIN_N:10}|TASK compare with control and enable or delete|
+*X|Rule surely does harm: uplift is below zero on 20 or more judged cases|rule_uplift_ci_high < 0 and rule_judged >= {MIN_N:20}|SHADOW|
+X|Rule is over 90 days old and its uplift cannot be told from zero|rule_uplift_ci_low <= 0 and rule_uplift_ci_high >= 0 and rule_age_days > {DAYS:90}|TASK simplify or delete|
+X|Rule moves money and holdout share is 0|rule_moves_money and rule_holdout_share == 0|TASK leave 10% without rule|
+X|Two rules fire together in over 90% of cases|rule_overlap > {MAX:0.9}|TASK keep one|
+X|Rules contradicted each other 5 or more times in 30 days|rule_conflicts_30d >= {N:5}|TASK set order|
+X|Threshold changed 3 or more times in 30 days|threshold_changes_30d >= {N:3}|BLOCK edit stop tweaking|
+X|Threshold not tested out of sample|threshold_tested_out_of_sample == False|TASK check on next month|
+X|Rule fired for over 40% of objects out of at least 10|rule_fire_share > {MAX:0.4} and entities_checked >= {N:10}|BLOCK all|likely data or threshold glitch
+X|Rule fires in 7 days exceeded 3 times previous 7 days|rule_fires_7d > {K:3} * rule_fires_prev_7d and rule_fires_prev_7d >= {MIN_N:3}|ALERT yellow|
+X|Rule has no goal and no success metric|rule_metric_set == False|TASK|
+X|Ruleset version is not logged|ruleset_version_logged == False|TASK|
+X|Ruleset changed and tests not passed|ruleset_changed and ruleset_tests_passed == False|BLOCK all|
+X|Parameter out of range|param_out_of_range > 0|BLOCK all|
+X|Required parameters missing|required_params_missing > 0|BLOCK all|
+X|Targets not updated in over 60 days and rule moves money|hrs(targets_updated_at) > {H:1440} and rule_moves_money|BLOCK raise|
+X|Over 60 live rules|live_rules > {MAX:60}|TASK remove useless rules|
+X|Backtest not done and rule is live|backtest_done == False and rule_mode == "live"|SHADOW|
+X|Live uplift differs from backtest by over 0.15 for at least 20 objects|abs(live_uplift - backtest_uplift) > {TOL:0.15} and rule_judged >= {MIN_N:20}|TASK find data leak|
+X|AA test difference is significant|aa_test_diff_significant|TASK fix test group assignment|
+X|Assignment is not stable|assignment_stable == False|TASK assign by id hash and salt|
+X|SRM p-value is under 0.001|srm_p_value < {P:0.001}|TASK look for data loss|
+X|Experiment stopped early before planned days|experiment_stopped_early and experiment_days < planned_days|MARK invalid|
+X|Over 1 experiment on object|experiments_on_entity > 1|TASK separate in time|
+X|Decision rule is not set|decision_rule_set == False|TASK write down what to do for each outcome|
+X|Rule monthly value is less than monthly cost|rule_value_month < rule_cost_month|TASK delete|
+X|Hard rule fired|hard_rule_fired|REPORT case review|
+X|Rule override share over 0.3 for at least 10 fires in 30 days|rule_override_share > {MAX:0.3} and rule_fires_30d >= {MIN_N:10}|SHADOW|
+X|Decision cannot be reproduced: snapshot is not saved|snapshot_saved == False|TASK keep snapshot for 90 days|
+X|Rule source is LLM and backtest not done|rule_source == "llm" and backtest_done == False|SHADOW|
+X|Rule edit reason is not set|rule_edit_reason_set == False|TASK write down|
+X|Top object uplift share is over 0.5|top_entity_uplift_share > {MAX:0.5}|TASK check without it|
+X|Rule uplift season spread is over 2|rule_uplift_season_spread > {K:2}|TASK separate parameters for season|
+X|Proposal accept share over 0.95 for 30 proposals in 30 days and rule moves money|proposal_accept_share > {MIN:0.95} and proposals_30d >= {MIN_N:30} and rule_moves_money|TASK discuss automatic mode with owner|Only a human can decide
+X|Auto mode is on and expiry is not set|auto_mode_on and auto_mode_expiry_set == False|TASK set review date|
+X|One rule moved over 30 target costs today|rule_money_today > {K:30} * TCPA|BLOCK edit|
+X|Safe mode is on: only stops and alerts|safe_mode|BLOCK raise|
+X|Rule is live under 48 hours after an incident: return it through shadow mode|incident_resolved and rule_mode == "live" and hrs(incident_closed_at) < {H:48}|SHADOW|
+X|Quarterly cleanup: drop the worst 10% of rules|days_since_cleanup > {DAYS:90}|TASK|
+
+## CROSS | Other platforms and the big picture
+C|TikTok gets under 10% of spend but its 28-day cost is surely within target|platform == "tiktok" and channel_share < {S:0.1} and sure_good(28, 1)|UP 20|
+S|TikTok ad age is 7 or more days and CTR dropped by over 25% with at least 3000 impressions|platform == "tiktok" and age() >= {DAYS:7} and chg(ctr(3), early_ctr) < -{DROP:0.25} and impressions(3) >= {MIN_IMP:3000}|REFRESH 3|
+S|TikTok ad set is still learning after 20 target costs, surely bad, and CPA is over 1.25x target|platform == "tiktok" and learning_status == "LEARNING" and spend(lived()) > {K:20} * TCPA and sure_bad(lived(), 1) and cpa(lived()) > {MATERIAL:1.25} * TCPA|PAUSE|
+S|TikTok off-platform share is over 20% and off-platform CPA is over 1.3x 14-day CPA|platform == "tiktok" and offplatform_share > {S:0.2} and offplatform_cpa > {K:1.3} * cpa(14)|TASK keep only TikTok|
+D|TikTok spark ad CPA is under 0.8x 14-day CPA with at least 20 results|platform == "tiktok" and spark_twin_cpa < {K:0.8} * cpa(14) and spark_twin_results >= {MIN_N:20}|SHIFT to creator ads|
+C|Google brand revenue share is over 30%|platform == "google" and brand_revenue_share > {S:0.3}|TASK calculate brand separately|
+C|Google brand and incrementality factor under 0.3|platform == "google" and is_brand and incrementality_factor < {MIN:0.3}|DOWN 30|
+C|Google wasted search query spend is over 5x target cost|platform == "google" and wasted_query_spend > {K:5} * TCPA|TASK add negative keywords|
+C|Google: over 30% of impression share lost to budget while 14-day cost is surely good|platform == "google" and lost_is_budget > {MAX:0.3} and sure_good(14, 1)|UP 20|
++C|Google: over 30% of impression share lost to ad rank|platform == "google" and lost_is_rank > {MAX:0.3}|TASK ad and page quality, then bid|
+C|Google: Performance Max campaign takes over 20% of brand queries|platform == "google" and is_pmax and brand_query_share > {S:0.2}|TASK exclude brand|
+S|Google: target CPA chokes delivery, under 50% of budget used while CPA is within 90% of target|platform == "google" and target_cpa_set_platform and util(7) < {USE:0.5} and cpa(14) <= {K:0.9} * TCPA and results(14) >= {MIN_N:10}|BID+ 10|
+S|Apple: keyword spent over 3x target CPI in 14 days with zero installs|platform == "apple" and installs(14) == 0 and spend(14) > {K:3} * target_cpi|TASK pause this keyword, not the ad set|
+S|Apple: surely good keyword has under 50% impression share|platform == "apple" and impression_share < {S:0.5} and sure_good(28, 1)|BID+ 15|
++S|Apple: surely good brand keyword has under 80% impression share|platform == "apple" and is_brand and impression_share < {S:0.8} and sure_good(28, 1)|BID+ 10|
+S|Apple: search match query yielded at least 3 results at or below target cost in 28 days|platform == "apple" and match_type == "SEARCH" and results(28) >= {MIN_N:3} and cpa(28) <= TCPA|TASK extract as exact keyword and exclude from auto match|
+S|Apple: competitor keyword is surely bad over 28 days|platform == "apple" and is_competitor and sure_bad(28, {K:1.2})|TASK pause this keyword, not the ad set|
+S|Apple: 14-day install rate is under 30% with at least 100 clicks|platform == "apple" and r("installs","clicks",14) < {MIN:0.3} and clicks(14) >= {N:100}|TASK custom product page for this query|
+A|Platform claimed sum is 30% higher than actual purchases|platform_claimed_sum > {K:1.3} * actual_purchases|TASK decide based on total revenue|
+A|Test channel 28-day spend is under 30x target cost|channel_stage == "test" and spend(28) < {K:30} * TCPA|BLOCK kill|
++C|Test channel spent at least 30x target cost over 28 days and is surely bad|channel_stage == "test" and spend(28) >= {K:30} * TCPA and sure_bad(28, {B:1.4})|PAUSE|
+A|Marginal CPA is over 30% higher than best alternative channel with at least 30 results in 28 days|marginal_cpa > {K:1.3} * best_other_marginal_cpa and results(28) >= {MIN_N:30}|SHIFT 10%|
+A|Lift test is older than 180 days and channel share is over 20%|lift_test_age_days > {DAYS:180} and channel_share > {S:0.2}|TASK regional lift test|
+C|Influencer: zero results in 14 days with spend over 5x target cost|platform == "influencer" and results(14) == 0 and spend(14) > {K:5} * TCPA|TASK do not renew|
++C|Influencer: 28-day cost is surely within target|platform == "influencer" and sure_good(28, 1)|TASK negotiate a series|
+C|Affiliate: top partner brings over 50% and yesterday purchases more than doubled|platform == "affiliate" and top_partner_share > {S:0.5} and chg(purchases(1), med("purchases",14,1)) > {UP:1.0}|ALERT red check for fraud|
+C|Affiliate: refund rate is over 2x the ad account average|platform == "affiliate" and refund_rate > {K:2} * account_refund_rate|TASK withhold payout until verified|
+A|Over 10% of installs happen under 10 seconds after click|ctit_under_10s_share > {MAX:0.1}|ALERT red sign of fraud|
+C|Install rate is over 3x average while D1 retention is under 30% of average|r("installs","clicks",7) > {K:3} * account_install_rate and d1_retention < {R:0.3} * account_d1_retention and installs(7) >= {MIN_N:200}|PAUSE|looks like bots
+A|CRM overlap share is over 20%|crm_overlap_share > {S:0.2}|TASK exclude email recipients for 3 days|

@@ -1,0 +1,1921 @@
+{
+"now": "2026-03-18T09:00:00+00:00",
+"today": "2026-03-18",
+"params": {
+"TCPA": 20,
+"TROAS": 1.0,
+"MIN_BUDGET": 20,
+"LAG": 1,
+"CURRENCY": "EUR",
+"BE_CPA": 24
+},
+"entities": [
+{
+"id": "acc",
+"level": "account",
+"currency": "EUR",
+"sale_day": false,
+"hour": 9,
+"days": [
+{
+"date": "2026-02-16",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-02-17",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-02-18",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-02-19",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-02-20",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-02-21",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-02-22",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-02-23",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-02-24",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-02-25",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-02-26",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-02-27",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-02-28",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-01",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-02",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-03",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-04",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-05",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-06",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-07",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-08",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-09",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-10",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-11",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-12",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-13",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-14",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-15",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-16",
+"spend": 900,
+"purchases": 40,
+"revenue": 1300
+},
+{
+"date": "2026-03-17",
+"spend": 900,
+"purchases": 0,
+"revenue": 0
+}
+]
+},
+{
+"id": "cbo",
+"level": "campaign",
+"parent": "acc",
+"status": "ACTIVE",
+"daily_budget": 400,
+"cbo_child_paused_share": 0.35,
+"days": [
+{
+"date": "2026-02-26",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-02-27",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-02-28",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-01",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-02",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-03",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-04",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-05",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-06",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-07",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-08",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-09",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-10",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-11",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-12",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-13",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-14",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-15",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-16",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+},
+{
+"date": "2026-03-17",
+"spend": 380,
+"purchases": 16,
+"revenue": 500
+}
+]
+},
+{
+"id": "off",
+"level": "campaign",
+"parent": "acc",
+"status": "PAUSED",
+"days": [
+{
+"date": "2026-02-26",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-27",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-28",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-01",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-02",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-03",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-04",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-05",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-06",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-07",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-08",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-09",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-10",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-11",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-12",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-13",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-14",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-15",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-16",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-17",
+"spend": 10,
+"purchases": 0,
+"revenue": 0
+}
+]
+},
+{
+"id": "burning_past_winner_cbo",
+"level": "adset",
+"parent": "cbo",
+"status": "ACTIVE",
+"daily_budget": null,
+"days": [
+{
+"date": "2026-02-06",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-07",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-08",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-09",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-10",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-11",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-12",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-13",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-14",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-15",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-16",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-17",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-18",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-19",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-20",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-21",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-22",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-23",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-24",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-25",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-26",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-27",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-28",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-01",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-02",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-03",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-04",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-05",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-06",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-07",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-08",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-09",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-10",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-11",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-12",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-13",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-14",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-15",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-16",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-17",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+}
+],
+"life_roas": 1.3,
+"life_results": 400
+},
+{
+"id": "burning_past_winner_own_budget",
+"level": "adset",
+"parent": "acc",
+"status": "ACTIVE",
+"daily_budget": 60,
+"days": [
+{
+"date": "2026-02-06",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-07",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-08",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-09",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-10",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-11",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-12",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-13",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-14",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-15",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-16",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-17",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-18",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-19",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-20",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-21",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-22",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-23",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-24",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-25",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-26",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-27",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-28",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-01",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-02",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-03",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-04",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-05",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-06",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-07",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-08",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-09",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-10",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-11",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-12",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-13",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-14",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-15",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-16",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-17",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+}
+],
+"life_roas": 1.3,
+"life_results": 400
+},
+{
+"id": "burning_at_floor",
+"level": "adset",
+"parent": "acc",
+"status": "ACTIVE",
+"daily_budget": 20,
+"days": [
+{
+"date": "2026-02-06",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-07",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-08",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-09",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-10",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-11",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-12",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-13",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-14",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-15",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-16",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-17",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-18",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-19",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-20",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-21",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-22",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-23",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-24",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-25",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-26",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-27",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-28",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-01",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-02",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-03",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-04",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-05",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-06",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-07",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-08",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-09",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-10",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-11",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-12",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-13",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-14",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-15",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-16",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-17",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+}
+],
+"life_roas": 1.3,
+"life_results": 400
+},
+{
+"id": "child_of_paused",
+"level": "adset",
+"parent": "off",
+"status": "ACTIVE",
+"daily_budget": 100,
+"days": [
+{
+"date": "2026-02-06",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-07",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-08",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-09",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-10",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-11",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-12",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-13",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-14",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-15",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-16",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-17",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-18",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-19",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-20",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-21",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-22",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-23",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-24",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-25",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-26",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-27",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-28",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-01",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-02",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-03",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-04",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-05",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-06",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-07",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-08",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-09",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-10",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-11",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-12",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-13",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-14",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-15",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-16",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-17",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+}
+]
+},
+{
+"id": "good_but_yesterday_zero",
+"level": "adset",
+"parent": "acc",
+"status": "ACTIVE",
+"daily_budget": 62,
+"days": [
+{
+"date": "2026-02-26",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-02-27",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-02-28",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-01",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-02",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-03",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-04",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-05",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-06",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-07",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-08",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-09",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-10",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-11",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-12",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-13",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-14",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-15",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-16",
+"spend": 60,
+"purchases": 4,
+"revenue": 90
+},
+{
+"date": "2026-03-17",
+"spend": 60,
+"purchases": 0,
+"revenue": 0
+}
+],
+"last_budget_change_at": "2026-03-01T09:00:00+00:00"
+},
+{
+"id": "foreign_currency",
+"level": "adset",
+"parent": "acc",
+"status": "ACTIVE",
+"daily_budget": 100,
+"days": [
+{
+"date": "2026-02-06",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-07",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-08",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-09",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-10",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-11",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-12",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-13",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-14",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-15",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-16",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-17",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-18",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-19",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-20",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-21",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-22",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-23",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-24",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-25",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-26",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-27",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-02-28",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-01",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-02",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-03",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-04",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-05",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-06",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-07",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-08",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-09",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-10",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-11",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-12",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-13",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-14",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-15",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-16",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+},
+{
+"date": "2026-03-17",
+"spend": 50,
+"purchases": 0,
+"revenue": 0
+}
+],
+"currency": "USD"
+},
+{
+"id": "dead_link",
+"level": "ad",
+"parent": "foreign_currency",
+"status": "ACTIVE",
+"link_http_status": 404,
+"days": [
+{
+"date": "2026-03-13",
+"spend": 20,
+"purchases": 1,
+"revenue": 30
+},
+{
+"date": "2026-03-14",
+"spend": 20,
+"purchases": 1,
+"revenue": 30
+},
+{
+"date": "2026-03-15",
+"spend": 20,
+"purchases": 1,
+"revenue": 30
+},
+{
+"date": "2026-03-16",
+"spend": 20,
+"purchases": 1,
+"revenue": 30
+},
+{
+"date": "2026-03-17",
+"spend": 20,
+"purchases": 1,
+"revenue": 30
+}
+]
+},
+{
+"id": "broken",
+"level": "ad",
+"parent": "good_but_yesterday_zero",
+"status": "ACTIVE",
+"link_http_status": 500,
+"days": [
+{
+"date": "2026-03-13",
+"spend": 20,
+"purchases": 1,
+"revenue": 30
+},
+{
+"date": "2026-03-14",
+"spend": 20,
+"purchases": 1,
+"revenue": 30
+},
+{
+"date": "2026-03-15",
+"spend": 20,
+"purchases": 1,
+"revenue": 30
+},
+{
+"date": "2026-03-16",
+"spend": 20,
+"purchases": 1,
+"revenue": 30
+},
+{
+"date": "2026-03-17",
+"spend": 20,
+"purchases": 1,
+"revenue": 30
+}
+]
+}
+]
+}

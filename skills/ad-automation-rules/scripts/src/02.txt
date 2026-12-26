@@ -1,0 +1,140 @@
+## KILL | Pause what loses money
+*SD|0 results in 3 days and object is surely bad|results(3) == 0 and sure_bad(3)|PAUSE|Threshold is in confidence, not money: even best possible outcome is above target cost
++SD|0 lifetime results with spend over 3 target costs|life_results == 0 and life_spend > {ZERO_K:3} * TCPA|PAUSE!|
++D|Spend over 2 target costs with 0 results and 0 micro results|spend(7) > {K:2} * TCPA and results(7) == 0 and micro_results_7d == 0|PAUSE|Not even intermediate steps
+*CS|Object is surely bad over 7 days with at least 1 result|sure_bad(7, {KILL_K:1.3}) and results(7) >= 1|PAUSE|One Poisson boundary instead of three thresholds by purchase count
++S|CBO ad set with siblings is surely bad over 7 days|is_cbo_child and siblings() >= 1 and sure_bad(7, {K:1.3})|PAUSE|
++CS|Object older than 30 days is surely bad over 7 days|age() >= {LATE:30} and sure_bad(7, {KILL_K:1.15})|PAUSE|
++CS|Proven object is bad but not critically bad over 7 days|proven and sure_bad(7, 1.3) and not sure_bad(7, {KILL_K:1.6})|BLOCK kill|
+S|Object is surely 2x over target cost on its first day|age() == 1 and sure_bad(1, {KILL_K:2})|PAUSE|First day is judged strictly by volume, not by cost
++S|Object is surely 1.6x over target cost between day 2 and 3|age() >= 2 and age() <= {YOUNG:3} and sure_bad(lived(), {KILL_K:1.6})|PAUSE|
+*CS|CPA above break-even for 4 consecutive days and 7-day CPA over 1.25x target cost|streak("cpa",">",BE_CPA) >= {DAYS:4} and sure_bad(7, 1) and cpa(7) > {MATERIAL:1.25} * TCPA|PAUSE|Streak of days plus volume check
++CS|Object over 21 days old has 6 days above break-even and 7-day CPA over 1.25x target cost|age() >= {CHRONIC:21} and streak("cpa",">",BE_CPA) >= {DAYS:6} and sure_bad(7, 1) and cpa(7) > {MATERIAL:1.25} * TCPA|PAUSE|
+*CS|Matured 14-day ROAS is under 0.5x target with at least 20 results|roas(14,MATURE) < {LOW_K:0.5} * TROAS and results(14,MATURE) >= {MIN_N:20}|PAUSE|Judge only closed days
++CS|Matured 14-day ROAS under 0.7x target with 30 results and 3-day CPA above break-even|roas(14,MATURE) < {MID_K:0.7} * TROAS and results(14,MATURE) >= {MIN_N:30} and cpa(3) > BE_CPA|PAUSE|
++CS|Matured 28-day ROAS under 0.85x target with 60 results and object never profitable|roas(28,MATURE) < {HIGH_K:0.85} * TROAS and results(28,MATURE) >= {MIN_N:60} and ever_profitable == False|PAUSE|
+S|Predicted ROAS under 0.6x target for object aged 4 to 14 days with at least 5 results|age() >= {FROM:4} and age() <= {TO:14} and predicted_roas < {K:0.6} * TROAS and results(lived()) >= {MIN_N:5}|PAUSE|Prediction does not work without a minimum of results
+C|Day 7 cohort ROAS is under 0.6x day 7 target and spend is over 10x target cost|roasd(7,14) < {K:0.6} * target_roas_d7 and spend(14,7) > {MIN_K:10} * TCPA|PAUSE|
++C|Day 3 cohort ROAS is under 0.5x day 3 target and spend is over 10x target cost|roasd(3,7) < {K:0.5} * target_roas_d3 and spend(7,3) > {MIN_K:10} * TCPA|DOWN 30|Early signal so cut instead of pause
+*CS|4-day CPA is still surely bad and over 1.25x target 96 to 240 hours after a budget cut|hrs(last_budget_down_at) >= {H:96} + 24 * LAG and hrs(last_budget_down_at) < {H2:240} + 24 * LAG and sure_bad(4, 1.1) and cpa(4) > {MATERIAL:1.25} * TCPA|PAUSE|
+CS|Daily budget at minimum and matured 14-day ROAS under 0.8x target with 10 results|daily_budget <= MIN_BUDGET * {TOL:1.05} and roas(14,MATURE) < {K:0.8} * TROAS and results(14,MATURE) >= {MIN_N:10}|PAUSE|
+S|Ad set at minimum budget never profitable after 7 days and 7-day CPA over 1.25x target|daily_budget <= MIN_BUDGET * {TOL:1.05} and ever_profitable == False and age() >= {DAYS:7} and sure_bad(7, 1) and cpa(7) > {MATERIAL:1.25} * TCPA|PAUSE|Do not spend money saving what never worked
+S|Ad set with 0 raises aged 14 days has 7-day CPA 0.95 to 1.2x break-even and test waiting|budget_raises_total == 0 and age() >= {DAYS:14} and cpa(7) > {LO:0.95} * BE_CPA and cpa(7) <= {HI:1.2} * BE_CPA and roas(14,MATURE) < TROAS and test_queue_waiting > 0 and results(14) >= {MIN_N:10}|PAUSE|Pause only if space is needed for a new test
++C|Paused ad set share is over 0.1|cbo_child_paused_share > {MIN:0.1}|DOWN @cbo_child_paused_share by paused ad set share|
+C|Leader ad set is pausing and there are 0 proven children|cbo_leader_pausing and proven_children == 0|DOWN 40 leave budget for the number of live ad sets|
++C|Leader ad set is being paused, campaign has no proven ad sets and is surely 1.2x over target|cbo_leader_pausing and proven_children == 0 and sure_bad(7, {K:1.2})|PAUSE|
+D|Ad CPA is 2x higher than ad set median with at least 2 siblings|cpa(7) > {K:2} * peer_med("cpa",7) and sure_bad(7, 1) and siblings() >= 2|PAUSE|Compare with siblings, not just target cost
++D|Ad spent 2x target cost with 0 results and at least 1 sibling|results(7) == 0 and spend(7) > {K:2} * TCPA and siblings() >= 1|PAUSE|
+D|Ad ROAS is under 0.8x target in two consecutive closed 7-day windows|roas(7,MATURE) < {K:0.8} * TROAS and roas(7,MATURE+7) < {K:0.8} * TROAS and results(14,MATURE) >= {MIN_N:10} and share(7) < {LEADER:0.4}|PAUSE|
+D|Ad is 7 days old and spent under 0.1x target cost with at least 3 siblings|age() >= {DAYS:7} and spend(7) < {K:0.1} * TCPA and siblings() >= 3|PAUSE clean up ad set|
+D|Ad has 10000 impressions with 0 results and CTR under 0.5x ad set median|impressions(7) >= {MIN_IMP:10000} and ctr(7) < {K:0.5} * peer_med("ctr",7) and results(7) == 0 and siblings() >= 2|PAUSE|
+K|Lifetime spend is over 20x target cost and ROAS is under 0.8x target|life_spend > {K:20} * TCPA and life_roas < {R:0.8} * TROAS|MARK dead do not launch again|
+G|Segment ROAS is under 0.8x target with spend over 30x target cost|roas(14,MATURE) < {K:0.8} * TROAS and spend(14,MATURE) > {MIN_K:30} * TCPA|TASK pause from worst until segment returns to target|
+A|Ad account ROAS is under 0.6x target with at least 30 results in 7 days|roas(7,MATURE) < {K:0.6} * TROAS and results(7,MATURE) >= {MIN_N:30}|ALERT red stop tests and keep proven|
+*CSD|Spend today is over 3x target cost with 0 results after 12 hours|spend_today > {K:3} * TCPA and results_today == 0 and hour >= {H:12} and conversions_delay_h < {LAG:3}|PAUSE!|Emergency intraday stop
++A|Ad account spend today is over 2x daily plan|spend_today > {K:2} * daily_plan|ALERT red check who raised budget|
+CS|Today CPA is over 2x target cost with at least 5 results|results_today >= {MIN_N:5} and spend_today / results_today > {K:2} * TCPA|DOWN 30|
+C|Loss since rescue is over 5x target cost|loss_since_rescue > {K:5} * TCPA|PAUSE!|
+CS|Lifetime loss over 10x target cost with 5 results and 3-day CPA above break-even|life_spend - life_revenue / TROAS > {K:10} * TCPA and life_results >= 5 and cpa(3) > BE_CPA|PAUSE|
+S|Ad set has over 40% audience overlap and CPA is 20% above median|audience_overlap > {OVER:0.4} and cpa(7) > {K:1.2} * peer_med("cpa",7) and siblings() >= 2 and results(7) >= {MIN_N:10}|PAUSE|
+C|Traffic campaign spent 5x target cost with zero purchases|objective == "TRAFFIC" and spend(14) > {K:5} * TCPA and purchases2(14) == 0|PAUSE|Cheap clicks but no purchases from the secondary source
+C|Reach campaign spent 20x target cost with no brand search lift|objective == "REACH" and spend(28) > {K:20} * TCPA and brand_search_lift <= 0|PAUSE|
+CSD|Ad targets a country with no sales|geo_can_sell == False and spend(1) > 0|PAUSE! country is not serviced|
+CSD|Offer in the ad has ended|until(offer_ends) < 0|PAUSE! offer ended|
+A|Show pause candidates by daily loss rate|kill_candidates > 0|REPORT list descending by daily loss|
+A|Pause expensive ad sets early 3 hours after account day is closed|hrs(account_day_closed_at) >= {H:3} and kill_candidates > 0 and main_run_in_min > {EDGE:60}|TASK run early pass for pauses only|
+S|Refunds exceed 25% and drop net ROAS 20% below target|refund_amount(28) / revenue(28) > {MAX:0.25} and roas(28,MATURE) * (1 - refund_amount(28) / revenue(28)) < {K:0.8} * TROAS and results(28,MATURE) >= {MIN_N:20}|PAUSE|
+S|Trial to purchase conversion rate is 60% below median|trials(14,7) >= {MIN_N:50} and r("purchases","trials",14,7) < {K:0.4} * peer_med("purchases",14,7) / peer_med("trials",14,7)|PAUSE|
+
+## SAVE | Avoid pausing too early, bring good ones back
+*CS|CPA is 20% above target but at target excluding the worst day|cpa(7) > {K:1.2} * TCPA and cpa_ex_worst(7) <= TCPA and results(7) >= {MIN_N:5}|BLOCK kill,cut|Recalculation check without the worst day instead of a separate threshold
++CS|Bad day shield was used twice this month|shield_uses_28d >= {N:2}|ALERT yellow do not protect anymore, judge by window|
+*CS|Matured revenue hits target ROAS so do not pause by cost|roas(14,MATURE) >= TROAS and results(14,MATURE) >= {MIN_N:15}|SOFTEN|Pause turns into a cut instead of being canceled
++CS|Matured revenue is 20% above target ROAS so do not cut by cost|roas(14,MATURE) >= {K:1.2} * TROAS and results(14,MATURE) >= {MIN_N:15}|BLOCK kill,cut|Expensive result already paid off, a cut takes away profit
++CS|Matured ROAS hits target but CPA is 2x break-even|roas(14,MATURE) >= TROAS and cpa(3) > {K:2} * BE_CPA and results(3) >= {MIN_N:3}|ALERT yellow protection is inactive, resolve manually|
+CS|Recent CPA is under 85% of break-even: do not pause for old ROAS|cpa(3) <= {K:0.85} * BE_CPA and results(3) >= {MIN_N:5}|BLOCK kill|
+*CS|Long-term winner: cut or refresh first|life_roas >= {K:0.95} * TROAS and life_results >= {MIN_N:100} and age() >= {DAYS:30}|SOFTEN|
+CS|Long-term winner dropped and creatives not refreshed for 30 days|life_results >= {MIN_N:100} and cpa(7) > {K:1.2} * TCPA and hrs(last_refresh_at) > {H:720}|REFRESH 3|
+*S|Ad set is under 3 days old and spent under 3 target costs: do not pause by cost|age() < {GRACE:3} and life_spend < {K:3} * TCPA|BLOCK kill|grace period ends by spend, not just by days
+S|Volume is low and spend is under 3x target cost: delay decision|results(7) < {MIN_N:3} and not sure_bad(7, 1.3) and spend(7) < {K:3} * TCPA|BLOCK kill|
+CS|CPA is improving for 3 days and is under 115% of target cost|cpa(1) < cpa(1,1) and cpa(1,1) < cpa(1,2) and cpa(1) <= {K:1.15} * TCPA and not sure_bad(7, {BURN:2.5})|BLOCK kill|
+CS|Predicted ROAS is over 90% of target: cut instead of pausing|predicted_roas >= {K:0.9} * TROAS|SOFTEN|
+*CS|CPA rose after recent budget raise: rollback budget, do not pause|hrs(last_budget_up_at) < {H:144} + 24 * LAG and hrs(last_budget_up_at) >= 72 + 24 * LAG and cpa(3) > {K:1.3} * BE_CPA and (results(3) >= {MIN_R:3} or sure_bad(3, 1)) and results(7,3) >= {MIN_N:5} and cpa(7,3) <= BE_CPA|ROLLBACK|rollback is stronger than a regular pause
+D|Last active ad in the ad set|siblings() == 0 and not sure_bad(7, {BURN:2.5})|BLOCK kill|
+D|Ad set leader with no ready replacement|share(7) > {LEADER:0.5} and replacement_ready == False and not sure_bad(7, {BURN:2.5})|BLOCK kill|
+C|Last active campaign in the country|last_in_geo|BLOCK kill|
+*SD|Results matured: paused object hit break-even|status == "PAUSED" and paused_by == "rule" and paused_window_cpa_now <= {K:0.95} * BE_CPA and revived_count == 0|RESUME|threshold is taken on the pause day; resume only once
+SD|Paused object hit target ROAS by matured revenue|status == "PAUSED" and paused_by == "rule" and closed_roas_before_pause >= {K:1.1} * TROAS and hrs(paused_at) > {H:168} and revived_count == 0|RESUME|
++SD|Resumed object is under 96 hours old: judge only by new days|hrs(resumed_at) < {H:96} and paused_by == "rule"|BLOCK kill|
+SD|Resumed object is over 125% of target cost again|revived_count >= 1 and hrs(resumed_at) >= {H:96} + 24 * LAG and sure_bad(4, 1.1) and cpa(4) > {MATERIAL:1.25} * TCPA|PAUSE! do not resume a second time|
+S|Ad set CPA is over 110% of break-even: first rescue round|proven and rescue_round == 0 and cpa(7) > {IN:1.1} * BE_CPA and not sure_bad(7, 1.6)|DOWN 30 and refresh creatives|
++S|Second rescue round: CPA is over 110% of break-even|rescue_round == 1 and rescue_days >= {DAYS:3} and cpa(rescue_days) > {IN:1.1} * BE_CPA and not sure_bad(rescue_days, 1.6)|DOWN 30|
++S|Rescue succeeded: restore budget|rescue_round >= 1 and rescue_days >= {DAYS:3} and cpa(rescue_days) <= BE_CPA and results(rescue_days) >= {MIN_N:3}|UP 20|
++S|Rescue rounds exhausted|rescue_round >= {MAX:2} and rescue_days >= {DAYS:3} and cpa(rescue_days) > {IN:1.1} * BE_CPA and spend(rescue_days) >= {M:3} * TCPA|PAUSE!|
+S|Rescued object has zero spend for 5 days|rescue_round >= 1 and spend(5) == 0|ALERT yellow|
+SD|Delay every tenth borderline pause by one day|borderline_kill and id_hash_mod_10 == 0|BLOCK kill control group|
+X|False pause share is over 15%|false_kill_share > {MAX:0.15} and false_kill_n >= {MIN_N:20}|SHADOW move rule to shadow mode|
+X|Pause threshold tested on past winners kills over 10%|winners_killed_in_backtest / winners_in_backtest > {MAX:0.1}|TASK soften threshold|
+X|Pauses in one run exceed 30% of spend|kill_spend_share > {MAX:0.3}|BLOCK kill|looks like a data glitch, not suddenly bad ads
+CS|Profitability relies on long renewals|renewal_share > {MIN:0.5} and roas(7,MATURE) < TROAS and ltv_ratio >= 1|SOFTEN|
+CS|Ad set brings new customers and CPA is under 130% of target|new_customer_share > {K:1.5} * account_new_customer_share and cpa(7) <= {T:1.3} * TCPA|SOFTEN|
+C|Upper funnel assists other campaigns|assisted_ratio > {MIN:2} and cpa(7) > TCPA|TASK test by pausing in some regions|
+CSD|Ad set age is shorter than the decision cycle|age() < decision_cycle_days|BLOCK kill|
+CS|Paused due to billing, not quality|pause_reason == "billing" and status == "PAUSED"|RESUME|
+CS|Paused due to out of stock, stock is back|pause_reason == "stock" and stock_left > {MIN:50} and status == "PAUSED"|RESUME|
+CS|Paused due to site crash, site is fixed|pause_reason == "site" and link_http_status == 200 and status == "PAUSED"|RESUME|
+
+## CUT | Cut budgets and roll back
+*CS|CPA is 15 to 30% over target cost: small cut|cpa(7) > {LO:1.15} * TCPA and cpa(7) <= {HI:1.3} * TCPA and results(7) >= {MIN_N:10}|DOWN 15|
++CS|Step down the budget ladder|cpa(7) > {K:1.15} * TCPA and results(7) >= {MIN_N:10} and ladder_mode|DOWN 20 to the next step down|step is limited by MAX_DOWN_PCT and minimum budget
+*+CS|CPA is over 30% above target cost: deep cut|cpa(7) > {LO:1.3} * TCPA and results(7) >= {MIN_N:10}|DOWN 30|
+CS|Large budget CPA is over 120% of target: cut instead of pausing|daily_budget > {BIG:20} * TCPA and cpa(3) > {K:1.2} * TCPA and results(3) >= {MIN_N:10}|DOWN 20|Large is measured in target CPAs, not in dollars
+*CS|CPA is over target cost for 3 days in a row|streak("cpa",">",TCPA) >= {DAYS:3} and cpa(3) > {K:1.15} * TCPA and util(3) >= {USE:0.7} and (results(3) >= {MIN_N:5} or sure_bad(3, 1))|DOWN 20|
+CS|Yesterday ROAS dropped below 40% of target|roas(1) < {K:0.4} * TROAS and results(1) >= {MIN_N:5} and results_lag_ok|DOWN 40|
+CS|Object does not spend its budget: cut will do nothing|util(3) < {USE:0.6} and util(7) >= 0.5|BLOCK cut|
++CS|Budget is 2x oversized and CPA is over target: cut the excess|util(7) < {USE:0.5} and cpa(7) > TCPA and age() >= 7 and (results(7) >= {MIN_N:5} or sure_bad(7, 1))|DOWN 40|
+*CS|First day after budget raise is 1.5x over break-even|hrs(last_budget_up_at) >= 24 + 24 * LAG and hrs(last_budget_up_at) < {H:72} + 24 * LAG and cpa(1) > {K:1.5} * BE_CPA and results(1) >= {MIN_N:3}|ROLLBACK|
++CS|CPA above break-even for 2 days in a row after raise|hrs(last_budget_up_at) >= 48 + 24 * LAG and hrs(last_budget_up_at) < {H:120} + 24 * LAG and streak("cpa",">",BE_CPA) >= 2 and (results(2) >= {MIN_N:5} or sure_bad(2, 1))|ROLLBACK|
++CS|Matured ROAS is below 90% of target 3 days after raise|days_after_raise_closed >= {DAYS:3} and roas_after_raise < {K:0.9} * TROAS and results(3) >= {MIN_N:5}|ROLLBACK and block raises for 14 days|
+CS|Marginal CPA of added budget is over 1.5 times break-even|results_after_raise > results_before_raise and (results_after_raise - results_before_raise) * (results_after_raise - results_before_raise) >= {Z2:1.7} * max(results_after_raise + results_before_raise, 1) and (spend_after_raise - spend_before_raise) / (results_after_raise - results_before_raise) > {K:1.5} * BE_CPA|ROLLBACK|Cost is calculated incrementally, not as an average
++CS|Spend increased by over 30% after raise but results did not|spend_after_raise > {K:1.3} * spend_before_raise and results_after_raise <= results_before_raise and results_before_raise >= {MIN_N:10}|ROLLBACK|
+CS|Ad set CPA is 2% to 15% over break-even for 5 runs|runs_in_gray_zone >= {RUNS:5} and cpa(7) > {LO:1.02} * BE_CPA and cpa(7) <= {HI:1.15} * BE_CPA and results(7) >= {MIN_N:10}|DOWN 10|
+CS|Mature object ROAS is 80 to 95% of target for 28 days|age() >= {DAYS:21} and roas(28,MATURE) >= {LO:0.8} * TROAS and roas(28,MATURE) < {HI:0.95} * TROAS and results(28,MATURE) >= {MIN_N:30} and cpa(7) >= {P:0.95} * BE_CPA|DOWN 10|
+G|Segment is surely bad with high spend|sure_bad(14, 1.1) and spend(14) > {K:30} * TCPA|DOWN 15|
++G|Segment was already cut by 15% by another module|cuts_by_others_pct >= {PCT:15}|BLOCK cut|
+G|Do not cut young segment tests under 14 days old|test_spend_share > {MAX:0.5} and age() < {DAYS:14}|BLOCK cut|
+CS|Marginal CPA is over 1.5 times average and above break-even|marginal_cpa > {K:1.5} * cpa(14) and marginal_cpa > BE_CPA and results(14) >= {MIN_N:20}|DOWN 15|Object has passed the saturation point
+CS|Frequency is over 3.5 and CPA is trending up|frequency_7d > {FREQ:3.5} and trend("cpa",7) > {T:0.03} and results(7) >= {MIN_N:10}|DOWN 15|
+CS|Cut will drop budget below minimum while CPA is above break-even|planned_budget < MIN_BUDGET and cpa(7) > BE_CPA|TASK decide: pause or keep at minimum|
+A|Monthly spend pace exceeds plan by over 10%|month_spend / month_plan > {K:1.1} * day_of_month / days_in_month|TASK cut objects with worst CPA by 10%|
+A|Remaining monthly budget is less than needed for proven objects|month_budget_left < proven_daily_spend * days_left|TASK cut tests, keep proven objects|
+CS|Paused ad share is over 20% in the last 24 hours|paused_ad_share > {MIN:0.2} and hrs(ad_paused_at) < {H:24}|DOWN @paused_ad_share by paused ad share|
+C|Site uptime is below 95% in the last 24 hours|site_uptime_24h < {MIN:0.95}|DOWN 50 until fixed|
+CS|Incident is resolved after active cut|incident_cut_active and incident_resolved|UP 20 to restore pre-incident level|
+CS|Spend did not drop 72 hours after budget cut|hrs(last_budget_down_at) >= {H:72} and hrs(last_budget_down_at) < 168 and spend(2) >= {K:0.98} * spend(2,4)|ALERT yellow budget was not the limit|
+S|Cost cap ad set utilizes under 30% of budget with CPA above target|bid_strategy == "COST_CAP" and util(3) < {USE:0.3} and cpa(7) > TCPA|BLOCK cut|Nothing to cut, bid decides
+C|Campaign spends over 70% of daily budget before noon|spend_today > {SHARE:0.7} * daily_budget and hour < {H:12}|ALERT yellow|
+CS|Object is in top 3 for worst marginal CPA when portfolio cut is needed|portfolio_cut_needed and marginal_cpa_rank <= {TOP:3}|DOWN 20|
+
+## BID | Bids and cost caps
+CS|Cap strategy utilizes under 50% of budget with CPA below 90% of target|bid_strategy in ("COST_CAP","BID_CAP") and util(3) < {USE:0.5} and cpa(7) <= {K:0.9} * TCPA and results(7) >= {MIN_N:5}|BID+ 10|
++CS|Cap strategy ad set has zero impressions for 48 hours|bid_strategy in ("COST_CAP","BID_CAP") and impressions(2) == 0 and hrs(last_change_at) > 48|BID+ 20|
+CS|Cap strategy CPA is over 1.15 times target|bid_strategy in ("COST_CAP","BID_CAP") and cpa(7) > {K:1.15} * TCPA and results(7) >= {MIN_N:10}|BID- 10|
+CS|Cost cap is below 70% of average CPA|bid_strategy == "COST_CAP" and bid_amount < {K:0.7} * cpa(14)|TASK raise cap to 90% of average CPA or change strategy|
+CS|Cost cap is over 1.1 times break-even CPA|bid_strategy == "COST_CAP" and bid_amount > {K:1.1} * BE_CPA|BID- 10|
+CS|ROAS floor is over 1.3 times mature ROAS with under 50% utilization|bid_strategy == "ROAS_FLOOR" and roas_floor > {K:1.3} * roas(28,MATURE) and util(7) < {USE:0.5}|TASK lower minimum ROAS|
+CS|ROAS floor is below 80% of target and mature ROAS is below target|bid_strategy == "ROAS_FLOOR" and roas_floor < {K:0.8} * TROAS and roas(14,MATURE) < TROAS|TASK raise minimum ROAS to target|
+CS|Bid was changed less than 72 hours ago|hrs(last_bid_change_at) < {H:72}|BLOCK edit|
+CS|Bid changed 3 times in 14 days with under 5% CPA impact|bid_changes_14d >= {N:3} and abs(chg(cpa(7), cpa(7,7))) < {TOL:0.05}|TASK bid lever exhausted, change creative|
+S|Lowest cost strategy is surely good with high spend|bid_strategy == "LOWEST_COST" and sure_good(14, 0.8) and spend(14) > {K:50} * TCPA|TASK duplicate with cost cap and compare|
+S|Daily budget is less than 5 times the cost cap|bid_strategy == "COST_CAP" and daily_budget < {K:5} * bid_amount|TASK raise budget or lower cap|
+CS|Bid currency does not match ad account currency|bid_currency != account_currency|BLOCK all|
+CS|Bid changed by over 30% in one step|abs(chg(bid_amount, bid_amount_prev)) > {STEP:0.3}|ALERT yellow large step disrupts learning|
+C|Campaign has mixed bid strategies|mixed_bid_strategies|TASK align to a single strategy within the campaign|
++S|CPM returned to normal after temporary bid raise|temp_bid_raise_active and chg(cpm(3), cpm(14,3)) < {JUMP:0.05}|BID- 10|
+S|Night CPA is over 1.5 times average with over 20% spend share|night_cpa > {K:1.5} * cpa(14) and night_spend_share > {SHARE:0.2}|TASK check schedule on ad set duplicate|
+S|Cost cap is surely good but utilizes under 70% of budget|bid_strategy == "COST_CAP" and sure_good(14, 0.85) and util(7) < {USE:0.7}|DUP with cap 15% higher|
+S|Twin cost caps yield less than 5% CPA difference|cap_twin_exists and abs(chg(cpa(14), twin_cpa_14d)) < {TOL:0.05}|TASK keep the duplicate with higher volume|
+S|Highest value strategy has under 90% value event share|bid_strategy == "HIGHEST_VALUE" and value_event_share < {MIN:0.9}|TASK pass amount in every event|
+S|Highest value strategy has under 15% value variance|bid_strategy == "HIGHEST_VALUE" and value_cv < {MIN:0.15}|TASK revert to bid by number of purchases|No signal when amounts are identical
+A|Platform suggests bid raise but 7-day CPA is above target|platform_bid_suggestion > {K:1.3} * bid_amount and cpa(7) > TCPA|MARK ignore|

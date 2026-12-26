@@ -1,0 +1,154 @@
+## FRESH | Creatives: fatigue, replacement, adding creatives
+*D|Age is at least 10 days and CTR dropped by over 30% with at least 3000 impressions|age() >= {DAYS:10} and chg(ctr(3), early_ctr) < -{DROP:0.3} and impressions(3) >= {MIN_IMP:3000}|TASK add a fresh creative to the ad set|minimum impressions added to avoid catching noise
+*S|Frequency is over 3 and CPA grew by over 20% with at least 5 results|frequency_7d > {FREQ:3} and chg(cpa(7), cpa(7,7)) > {UP:0.2} and results(7) >= {MIN_N:5}|REFRESH 3|frequency alone is not a reason, cost is also needed
++S|Frequency is over 3 and CPA growth is up to 5% so do not touch|frequency_7d > {FREQ:3} and cpa(7) <= TCPA and chg(cpa(7), cpa(7,7)) <= {UP:0.05}|MARK healthy_frequency|
+*S|CPA is up to 30% over target and no refresh for over 14 days with at least 5 results|cpa(7) > TCPA and cpa(7) <= {K:1.3} * TCPA and hrs(last_refresh_at) > {H:336} and results(7) >= {MIN_N:5}|REFRESH 3|refresh before the cut while deviation is up to 30%
+S|Last refresh is under 96 hours and CPA is up to 40% over target so do not cut|hrs(last_refresh_at) < {H:96} and cpa(3) <= {K:1.4} * TCPA|BLOCK cut|
++S|Last refresh is 96 to 240 hours and new ads spend share is under 15%|hrs(last_refresh_at) >= {H:96} and hrs(last_refresh_at) < 240 and new_ads_spend_share < {MIN:0.15}|TASK move new ads to a separate ad set|
+S|Leader recent ROAS is under 75% of life ROAS with at least 10 results|leader_roas_recent < {K:0.75} * leader_roas_life and leader_recent_results >= {MIN_N:10}|REFRESH 3|
+S|Budget is up by over 50% since refresh so more creatives are needed|budget_up_since_refresh_pct > {PCT:50}|REFRESH 3|
+S|Ad set is proven, last refresh is over 21 days and CPA is up to 10% over target with at least 5 results|hrs(last_refresh_at) > {H:504} and proven and cpa(7) <= {K:1.1} * TCPA and results(7) >= {MIN_N:5}|REFRESH 2 without pausing anything|
+X|Refreshes due today are over 1.5 times the daily average|refreshes_due_today > {K:1.5} * refreshes_avg_day|TASK move excess to a free day|
+S|Live ads in the ad set are over 8|siblings_ads_live > {MAX:8}|TASK pause ads without spend|
+S|Live ads are under 3 and spend is over 5 times target cost|siblings_ads_live < {MIN:3} and spend(7) > {K:5} * TCPA|REFRESH 3|
+D|Replacement is live and the old ad is surely bad with CPA over 1.25x target cost|replacement_live and sure_bad(7, 1.1) and share(7) < {LEADER:0.4} and cpa(7) > {MATERIAL:1.25} * TCPA|PAUSE|first enable and check the replacement, then pause the old one
+D|Replacement is requested but not live so do not touch the old one|replacement_requested and replacement_live == False|BLOCK kill|
+S|Top concept share is over 50% and CPA is up to target with at least 1 variant ready|top_concept_share > {MIN:0.5} and concept_variants_ready >= 1 and cpa(7) <= TCPA|REFRESH 2 of the same concept|
++S|Top concept share is over 50% and CPA grew by over 30% with at least 2 refreshes|top_concept_share > {MIN:0.5} and chg(cpa(7), cpa(14,7)) > {UP:0.3} and concept_refreshes_30d >= 2|TASK new concept instead of a variant|
+K|Concept share is over 20% and matured ROAS meets target|concept_share_30d > {MIN:0.2} and roas(28,MATURE) >= TROAS|TASK brief the designer: concept, format, language, examples|
+K|Life ROAS meets target with at least 50 results, no spend for 14 days and 0 rejections|life_roas >= TROAS and life_results >= {MIN_N:50} and spend(14) == 0 and rejections_count == 0|LAUNCH new ad set with a proven creative|
+K|Spend is under 5 target costs with at least 3 results at up to 0.8 target cost and no 7-day spend|life_spend < {K:5} * TCPA and life_results >= {MIN_N:3} and life_spend / life_results <= {C:0.8} * TCPA and spend(7) == 0|LAUNCH retest|
+K|Spend is under 10 target costs with ROAS at target, 7-day spend under target cost and at least 3 results|life_spend < {K:10} * TCPA and life_roas >= TROAS and spend(7) < TCPA and life_results >= {MIN_N:3}|LAUNCH retest|
+K|Best window ROAS hit target but lifetime ROAS is now under 0.8 target|best_window_roas >= TROAS and life_roas < {K:0.8} * TROAS|MARK faded rest 60 days|
++K|Creative is faded and has not spent for over 60 days|faded and hrs(last_spend_at) > {H:1440}|LAUNCH retest|
+K|Creative is used in 5 or more ad sets in the last 30 days|groups_used_30d >= {MAX:5}|MARK worn pick another|
+X|Pick needed for adding creatives and unworn pool has at least 3|refresh_pick_needed and unworn_pool >= 3|CALC weight = 1 / ((1 + ad sets) * (1 + adding creatives)), seed from ad set and date|
+X|Pick needed for adding creatives and at least 1 fresh winner is ready|refresh_pick_needed and fresh_winners_ready >= 1|CALC order: fresh winners, then backup|
+K|Lifetime results are under 20 and score is not shrunk|life_results < {MIN_N:20} and score_shrunk == False|CALC shrink score to segment average|
+D|Ad forecast high ROAS estimate reaches target|ad_forecast_roas_high >= TROAS|BLOCK kill|forecast is shrunk to ad set average, upper bound is taken
+X|Adding creatives events reached at least 30 and control ad sets are under 10|refresh_events >= {MIN_N:30} and refresh_control_groups < {C:10}|TASK leave some ad sets without adding creatives|
++X|Adding creatives high uplift estimate is zero or less with at least 30 events|refresh_uplift_ci_high <= 0 and refresh_events >= {MIN_N:30}|CONFIG pause planned adding creatives|
+K|Image asset is in another ad account of the same business|asset_in_other_account and same_business and asset_type == "image"|TASK copy by hash without new upload|
++K|Video asset is in another ad account|asset_in_other_account and asset_type == "video"|TASK upload original and wait for processing|
+K|Concept is used in more than 1 ad account|concept_accounts > 1|REPORT list of best copies by ad accounts|
+K|There are 2 or more size variants and flexible ad is not built|size_variants >= 2 and flexible_ad_built == False|TASK build one ad|
++K|No vertical variant and vertical placements share is over 0.3|has_vertical == False and placements_vertical_share > {MIN:0.3}|TASK make 9:16|
+K|Creative asset file is not found|asset_file_found == False|MARK no_file do not suggest|
+K|Creative name is not parsed|creative_name_parsed == False|TASK rename by template|
+X|Creative inventory mismatch is over 0.02|inventory_mismatch > {MAX:0.02}|TASK verify names and fields|
+G|Ready creatives will last for less than 7 days|creatives_ready / creatives_per_day < {DAYS:7}|TASK order new ones|
++G|Ready videos will last for less than 5 days|videos_ready / videos_per_day < {DAYS:5}|TASK order videos|
+G|Ready creatives are under 14 days of daily need|creatives_ready < {DAYS:14} * creatives_per_day|TASK make the missing amount, round up|
+X|Creative stock snapshot: why some creatives are not ready|creatives_not_ready > 0|REPORT reasons by segments|
+X|Planned creative scoring didn't make it before launch|scoring_done == False and scoring_deadline_passed|ALERT yellow take yesterday score|
+D|Weak first 3 seconds: 7-day hook rate is under 0.7x benchmark with 5000+ impressions|hook(7) < {K:0.7} * hook_benchmark and impressions(7) >= {MIN_IMP:5000}|TASK reshoot the beginning|
+D|Good hook, weak hold: hold rate is under 0.7x benchmark with 5000+ impressions|hook(7) >= hook_benchmark and hold(7) < {K:0.7} * hold_benchmark and impressions(7) >= {MIN_IMP:5000}|TASK shorten the middle and show product earlier|
+D|Good hold, few clicks: 7-day CTR is under 0.7x benchmark|hold(7) >= hold_benchmark and ctr(7) < {K:0.7} * ctr_benchmark|TASK strengthen call to action and offer|
+D|Clicks but no sales: CTR is at least 1.2x benchmark while CVR is under 0.5x|ctr(7) >= {K:1.2} * ctr_benchmark and cvr(7) < {C:0.5} * cvr_benchmark and clicks(7) >= {MIN_N:200}|TASK align first screen with the promise|
+D|Negative comment share is over 0.3 with at least 20 comments in 7 days|negative_comment_share > {MAX:0.3} and comments_7d >= {MIN_N:20}|ALERT red reply and decide ad fate|
+D|Hide rate is over 2 times benchmark with at least 10000 impressions|hide_rate > {K:2} * hide_rate_benchmark and impressions(7) >= {MIN_IMP:10000}|PAUSE|complaints increase costs for the whole ad account
+
+## SCORE | Creatives: model scoring and generation
+K|Past creative launches are not yet split into episodes|episodes_built == False and life_spend > 0|CALC new episode after 14 days pause|
+K|Feature after launch is found|feature_after_launch_found|BLOCK launch|
+X|Score model was trained over 14 days ago|hrs(score_model_trained_at) > {H:336}|TASK retrain|
+X|Score AUC is under 0.6|score_auc < {MIN:0.6}|SHADOW use simple queue|
+X|Calibration error is over 0.05 with at least 100 samples|calibration_error > {MAX:0.05} and calibration_n >= {MIN_N:100}|TASK calibrate only on the past|
+X|Train winners are under 30|train_winners < {MIN:30}|TASK general model instead of separate by segment|
+K|Early days are 3 or more and outcome is not mature|early_days >= 3 and outcome_mature == False|CALC weight by first days|
+K|Segment rank is in the top 10%|segment_rank_pct <= {A:0.1}|MARK tier_A|
++K|Segment rank is between 10 to 35%|segment_rank_pct > {A:0.1} and segment_rank_pct <= {B:0.35}|MARK tier_B|
++K|Segment rank is in the bottom 30%|segment_rank_pct > {D:0.7}|MARK tier_D|
+K|Score adjustment is under 0.5 or over 2|score_adj < {LO:0.5} or score_adj > {HI:2}|CONFIG limit adjustment|
+K|Lane is not set|lane_set == False|CALC lane by episode count and outcome|
+K|Unscored asset file found|scored == False and asset_file_found|CALC score with ready model, do not touch old ones|
+X|Scored rows dropped below 80% of previous|scored_rows < {KEEP:0.8} * scored_rows_prev|BLOCK launch|
++X|Tier changed for over 30% of creatives|tier_changed_share > {MAX:0.3}|ALERT yellow check model data|
+G|Fixed slots strategy with 20 or more scored candidates|slots_strategy == "fixed" and candidates_scored >= {MIN_N:20}|CONFIG distribute slots by sum of odds with floor and ceiling|
+K|Make variants of top creatives: ROAS meets target with 50+ results and under 10 variants exist|roas(28,MATURE) >= TROAS and life_results >= {MIN_N:50} and variants_made < {MAX:10}|TASK create 5 paused variants|
+X|3 or more rework types measured: favor the ones that won|rework_types_measured >= 3|CALC weight = (successful + 1) / (total + 2)|
+X|Variant similarity is over 90%|variant_similarity > {MAX:0.9}|TASK separate style and text structure|
+K|QA failed and regen count is under 3|qa_passed == False and regen_count < {MAX:3}|RETRY regenerate with reason|
++K|QA failed and regen count is 3 or more|qa_passed == False and regen_count >= {MAX:3}|MARK drop do not use|
+X|Generation defect share is over 40%|gen_defect_share > {MAX:0.4}|TASK fix prompt for model|
+X|Destination folder is not writable|dest_writable == False|BLOCK launch|checking before generation saves its cost
+K|Generation cost per winner is over 50% of winner value|gen_cost_per_winner > {K:0.5} * winner_value|TASK reduce number of variants|
+K|AI win rate is under 50% of human win rate with 30 or more tests|ai_win_rate < {K:0.5} * human_win_rate and ai_tests >= {MIN_N:30}|TASK restore human production share|
+K|Text on the image is unreadable on a phone: height is under 3%|text_height_pct < {MIN:0.03}|TASK increase|
+K|Important content covered by feed buttons: safe zone check failed|safe_zone_ok == False|TASK move to safe zone|
+K|Translated but native check is false|translated and native_check == False|BLOCK launch|
+K|Claims are not verified|claims_verified == False|BLOCK launch|
+
+## TESTQ | Creative tests: queue
+*A|Test cap has room for test ad set budget and queue is waiting|test_cap - test_budgets_live >= test_group_budget and test_queue_waiting > 0|LAUNCH next from queue|
++A|Test cap has room but queue is empty|test_cap - test_budgets_live >= test_group_budget and test_queue_waiting == 0|ALERT yellow new creative pack needed|
+T|Last file was added under 6 hours ago|hrs(last_file_at) < {H:6}|BLOCK launch|
++T|Size coverage is under 80%|size_coverage < {MIN:0.8}|BLOCK launch|
+T|Pack size is under 3|pack_size < {MIN:3}|TASK order more|
+T|Creative was already launched|already_launched|BLOCK launch|launch without spend is also counted
++T|Scan is incomplete: a silent ad account means unknown, not no|scan_incomplete|RETRY ask ad account again|
+T|Kin is proven|kin_proven|MARK priority_high|
+T|Expected profit is positive and queue order is probability|expected_profit > 0 and queue_order == "probability"|CONFIG sort by expected profit|
+A|Top slot win probability is lower than best waiting among profitable slots|queue_order == "probability_within_profit" and profitable_slots_waiting > 1 and top_slot_p_win < best_waiting_p_win|CONFIG take slot with higher odds|money decides whether to take the slot; order among profitable ones is set by odds
++T|Expected profit is zero or negative and it is not an exploration slot|expected_profit <= 0 and exploration_slot == False|BLOCK launch|
+T|First spend signal is good and life spend is under 5 times target cost|first_spend_signal == "good" and life_spend < {K:5} * TCPA|LAUNCH restart|
+A|Random test share is under 10%|random_test_share < {MIN:0.1}|CONFIG leave 10% of slots to chance|
+G|Segment is profitable (ROAS meets target) but had under 2 tests in 14 days|roas(28,MATURE) >= TROAS and tests_14d < {MIN:2}|LAUNCH test in strong segment|
++G|ROAS is under 70% of target and days since last test is under 30|roas(28,MATURE) < {K:0.7} * TROAS and days_since_last_test < {DAYS:30}|BLOCK launch|
+A|New test share is under 60% and new packs are ready|new_test_share < {MIN:0.6} and new_packs_ready > 0|CONFIG return slots to new ones|
+G|Total tests is 0 and packs are ready|tests_total == 0 and packs_ready > 0|LAUNCH close the gap|
+T|Planned date and block reason are not set|planned_date_set == False and block_reason_set == False|TASK show date or reason|
+A|Packs arriving per day is over 1.2 times test slots per day|packs_arriving_per_day > {K:1.2} * test_slots_per_day|TASK raise selection or test cap|
+G|Tests started today is 2 or more|tests_started_today >= {MAX:2}|BLOCK launch|
+A|Tell the team which languages need creatives: last supply brief is over 7 days old|languages_with_profit > 0 and hrs(supply_brief_at) > {H:168}|REPORT languages and pack count|
+C|Test structure runs is 10 or more and test structures used is under 2|test_structure_runs >= {N:10} and test_structures_used < 2|TASK check second structure|
+A|Launch batches today is 1 or more|launch_batches_today >= 1|BLOCK launch|daily key protects against double launch
+A|Launch batch is partial and deadline passed|launch_batch_state == "partial" and launch_deadline_passed|ALERT red show what was created|
+K|Creative reached max attempts|attempts >= {MAX:3}|BLOCK launch|
++K|Last attempt was not hungry|attempts >= 1 and last_attempt_state != "hungry"|BLOCK launch|
+T|Ad set has multiple creatives from the same family|same_family_count > 1|TASK replace one|
+T|Ad set contains mixed formats|mixed_formats|TASK separate them|
+T|Tier shortage after waiting 3 runs|tier_shortage and waited_runs >= {N:3}|TASK add from lower tier|
+A|Propensity is not logged|propensity_logged == False|TASK log propensity|
+T|Queue has ties|queue_ties > 0|CONFIG add creative key to sorting|
+A|Slots are split by hand across 3 or more active segments: split them by uncertainty|segments_active >= {N:3} and allocation_method == "manual"|CONFIG shadow Thompson sampling|
+T|Hypothesis is not set|hypothesis_set == False|TASK log what is tested and decided|
+T|AB test changes more than one variable|variables_changed > 1 and test_type == "ab"|TASK leave one difference|
+T|Planned spend is under 20 target costs for AB test|planned_spend < {K:20} * TCPA and test_type == "ab"|ALERT yellow test will not give an answer|
+T|Split is disabled for AB test|test_type == "ab" and split_enabled == False|TASK enable audience split|
+
+## TESTE | Tests: early stop and conclusion
+*T|Spent 3 target costs with 0 results|spend(lived()) >= {K:3} * TCPA and results(lived()) == 0|PAUSE|
++T|Spent 5 target costs with 1 result|spend(lived()) >= {K:5} * TCPA and results(lived()) == 1|PAUSE|
++T|Spent 8 target costs with 3 or fewer results|spend(lived()) >= {K:8} * TCPA and results(lived()) <= 3|PAUSE|
+T|Postpone stop: mature ROAS is bad but recent CPA is good with at least 3 results|roas(7,MATURE) < TROAS and cpa(3) <= {K:0.9} * TCPA and results(3) >= {MIN_N:3}|BLOCK kill|
+T|Win probability is under 5% after spending 1.5 target costs|p_win < {P:0.05} and spend(lived()) >= {K:1.5} * TCPA|PAUSE|
++T|Stopping the test early does not pay off: expected winner value exceeds the saving|p_win * winner_value > expected_saving|BLOCK kill|
+T|Score lag is over 1 day|score_lag_days > {MAX:1}|BLOCK kill|
+T|Holdout object: do not pause, just record|holdout|BLOCK kill holdout share|
+X|Lost winner share is over 10% and 20 or more holdout objects judged|lost_winner_share > {MAX:0.1} and holdout_judged >= {MIN_N:20}|SHADOW early stop to shadow|
++X|No holdout judged but early stops exist|holdout_judged == 0 and early_stops_30d > 0|ALERT red return holdout share|
+*T|Cost is surely good with 10 or more results|sure_good(lived(), 1) and results(lived()) >= {MIN_N:10}|MARK winner move to main campaign|need upper cost bound, not average
++T|Candidate: CPA is under target cost with at least 4 results but not surely good|cpa(lived()) <= TCPA and results(lived()) >= {MIN_N:4} and not sure_good(lived(), 1)|MARK candidate add budget for testing|
++T|20 or more results but neither surely good nor bad|results(lived()) >= {MIN_N:20} and not sure_good(lived(), 1) and not sure_bad(lived(), 1)|MARK draw keep the cheaper one to produce|
+T|Lifetime cost is surely good but 7-day matured ROAS is under 80% of target with 15+ results|sure_good(lived(), 1) and roas(7,MATURE) < {K:0.8} * TROAS and results(7,MATURE) >= {MIN_N:15}|MARK cheap_but_poor do not scale|
+T|Age is 7 days or more and 7-day spend is under 30% of planned spend|age() >= {DAYS:7} and spend(7) < {K:0.3} * planned_spend|MARK hungry can be repeated|
++T|Stopped before spending 1.5 target costs|stopped and life_spend < {K:1.5} * TCPA|MARK not_judged do not count as failure|
+X|30-day reach rate dropped below 80% of previous|reach_rate_30d < {K:0.8} * reach_rate_prev|ALERT yellow check bids, audiences and moderation|
+X|Early signal does not predict winners on 50+ tests: confidence interval reaches zero|early_signal_ci_low <= 0 and tests_n >= {MIN_N:50}|TASK stop deciding by it|
+X|Predicted win probability is off from the actual win rate by over 10 points on 50+ tests|abs(p_promised_mean - win_rate_actual) > {TOL:0.1} and tests_n >= {MIN_N:50}|TASK recalculate model|
+T|AB test age is under planned days|test_type == "ab" and age() < planned_days|BLOCK kill decide only at the end|
++T|AB test arms are visible before planned days|test_type == "ab" and arms_visible and age() < planned_days|CONFIG hide breakdown|
+T|Test week basis is not first spend|test_week_basis != "first_spend"|CONFIG calculate by first spend|
+T|Old creative spend share is over 50%|old_creative_spend_share > {MAX:0.5}|MARK retest calculate separately|
+A|90-day win rate is under 5% for 40 or more 90-day tests|win_rate_90d < {MIN:0.05} and tests_90d >= {MIN_N:40}|TASK change concepts, not variants|
++A|90-day win rate is over 40% for 20 or more 90-day tests|win_rate_90d > {MAX:0.4} and tests_90d >= {MIN_N:20}|TASK tighten winner definition|
+A|Cost per winner exceeds winner value|cost_per_winner > winner_value|BLOCK launch review tests|
+G|Benchmark is not set|benchmark_set == False|CALC benchmark: own data, mix or model|
+T|Age is 3 days or less with 20 or more creative history records|age() <= {DAYS:3} and creative_history_n >= {MIN_N:20}|CALC adjust forecast by creative history|
+T|Pre-launch win probability is not set|p_win_prelaunch_set == False|CALC chance and placement budget|
+X|Model vs queue comparison is under 28 days|model_vs_queue_days < {DAYS:28}|TASK run both arms simultaneously|
+T|Arm spend share deviates from half by more than 0.1 in AB test|test_type == "ab" and abs(arm_spend_share - 0.5) > {TOL:0.1}|ALERT yellow conclusion is unreliable|
+T|Moved winner 7-day CPA is over 1.3 times test CPA|winner_moved and cpa(7) > {K:1.3} * test_cpa|TASK return budget and record as false win|
+A|Winner confirm rate is under 0.5 for 10 or more moved winners|winner_confirm_rate < {MIN:0.5} and winners_moved >= {MIN_N:10}|CONFIG raise CONF to 0.95|
+T|Correction is not applied for 5 or more variants in test|variants_in_test >= {N:5} and correction_applied == False|TASK confirm winner with second launch|
